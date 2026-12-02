@@ -1,46 +1,37 @@
 {
   "title": "Morning Robotics Scan",
-  "report": "## ROAM lets ANYmal D hike 6.3\u202fmi autonomously in the Swiss Alps\n\n### The Breakthrough\nResearchers equipped the quadruped robot ANYmal D with ROAM, an AI system that fuses a GPT\u20114\u2011style vision\u2011language model scoring terrain features with two reinforcement\u2011learned control policies for path selection and foot placement, enabling over 96% autonomous operation on a 10\u202fkm solo Alpine hike.\n\n### The Caveats\nThe paper provides no baseline comparisons, so it is unclear how ROAM stacks up against existing legged\u2011robot navigation methods.\n\n## ATLAS: Agentic Harness for Whole\u2011Body Intelligence from Human Video\n\n### The Breakthrough\nATLAS edits a single human\u2011video demonstration and a textual prompt into whole\u2011body loco\u2011manipulation commands for a real humanoid, using pretrained segmentation, affordance\u2011based interaction planning, and an online model\u2011based RL module that lifts floor\u2011pick success from 25\u202f% to 63\u202f% and achieves 29/30 success on SIMPLE benchmark tasks.\n\n### The Caveats\nThe work offers no systematic quantitative comparison to VLA, WAM, or imitation baselines, leaving the claimed performance advantage unsubstantiated.\n\n## Contrastive Direction Steering (CDS) boosts hidden skills in generalist robot policies\n\n### The Breakthrough\nCDS learns unsupervised direction vectors in flow\u2011matching space and applies them at inference to steer a generalist manipulation policy; on real\u2011world Franka arm tasks it raises success from 32\u202f% to 79\u202f% and yields 3.7\u20117.8\u00d7 gains on simulated LIBERO benchmarks.\n\n### The Caveats\nCDS is only benchmarked against an unsteered baseline and not against existing test\u2011time steering or adaptation methods.\n\n## STRING: A Schema\u2011Thinking Robot Agent in a Multiphysics World\n\n### The Breakthrough\nSTRING builds physical schemas from a single human demonstration in a custom multiphysics simulator, then transfers subgoals to a real bimanual dexterous robot without any policy network, achieving 50\u202f% average success across ten tasks versus 2.5\u202f% for the best general\u2011purpose agent.\n\n### The Caveats\nThe paper does not name or detail the baseline agents, so the strength of the reported gains cannot be verified.\n\n## ActPrune: Action\u2011Sensitive Pruning of Gaussian World Models for Robotic Manipulation\n\n### The Breakthrough\nActPrune scores Gaussians by the sensitivity of the policy\u2019s action to each Gaussian, discarding 97\u202f% of non\u2011robot Gaussians while keeping success at 46.3\u202f% (vs 44.7\u202f% full model) and cutting GPU memory from 3.6\u202fGiB to 2.2\u202fGiB on the PhysMani\u2011Bench suite.\n\n### The Caveats\nResults are limited to a single simulated benchmark with no real\u2011world robot tests.\n\n## LingBot-Map 2.0: Geometric Streaming Base Model for Causal Online 3D Reconstruction\n\n### The Breakthrough\nLingBot-Map 2.0 predicts pose, depth, intrinsics, and confidence frame\u2011by\u2011frame, reducing sequence\u2011averaged ATE to 17.56\u202fcm (KITTI), 17.01\u202fcm (VBR), and 6.17\u202fcm (Oxford Spires) using FlashInfer and BF16\u2011capable GPUs.\n\n### The Caveats\nDrift reductions are measured only on offline RGB recordings, with no real\u2011robot deployment.\n\n## Nylon Robotics SDK: bare\u2011metal development on Raspberry\u202fPi without Linux\n\n### The Breakthrough\nNylon provides a lightweight OS, VM, and runtime that compile code to native ARM and use Go\u2011like green\u2011thread concurrency, offering instant flashing from an IDE and library imports via Git for direct robot code execution on Pi.\n\n### The Caveats\nOnly demo videos are provided, with no performance benchmarks or hardware comparisons.\n\n## Spirula Studio: Cross\u2011vendor 3D Gaussian Splatting trainer from video to mesh\n\n### The Breakthrough\nSpirula combines a Vulkan\u2011based compute backend with a quantized training pipeline to fit up to 10\u202fM SH3 Gaussians in 8\u202fGB VRAM, integrating SfM, AI masking, and 360\u00b0 camera support in a single C++ binary.\n\n### The Caveats\nThe claimed VRAM efficiency and quality are unsubstantiated, lacking quantitative comparison to existing pipelines.\n\n## ROS Portal: bridge ROS\u202f2 graphs to LiveKit real\u2011time network\n\n### The Breakthrough\nROS Portal maps ROS\u202f2 messages to LiveKit DataTracks, transporting sensor streams and services over LiveKit RPC, with pre\u2011built Docker images for multiple ROS\u202f2 distributions.\n\n### The Caveats\nLow\u2011latency teleoperation is unverified, with no hardware trials or latency measurements provided.\n\n## Samsung to Unveil First Humanoid Robot with Advanced Hand Manipulation at CES 2027\n\n### The Breakthrough\nSamsung\u2019s new RX division applies precision machining techniques from foldable smartphones to humanoid hand design, promising reliable object interaction for industrial use.\n\n### The Caveats\nNo hardware demo or performance data are provided, leaving dexterity claims unverified.\n\n## China imposes export controls on robot dogs, impacting Unitree pricing\n\n### The Breakthrough\nNew dual\u2011use licensing restricts legged robots over 80\u202fkg, 20\u202fkm/h, or 15\u202fkm range, creating a supply\u2011chain bottleneck for the sector that supplies ~93\u202f% of global quadrupeds and affects Unitree\u2019s market share.\n\n### The Caveats\nThe prediction of shipment delays and price hikes is unsubstantiated, with no supporting data.\n\n### Priority\nThe ROAM field hike demonstrates a tangible, open\u2011world autonomy breakthrough for legged robots, making it the most compelling story to start the day.\n\n### One action\nWatch for upcoming releases of ROAM\u2011enabled legged platforms and consider how vision\u2011language integration could enhance your own robot navigation stack.\n\n### What to watch\nATLAS, CDS, STRING, and ActPrune all target manipulation improvements through novel learning or model\u2011reduction techniques. ATLAS and STRING focus on whole\u2011body skill transfer from minimal demonstrations, while CDS steers existing generalist policies at test time, and ActPrune trims Gaussian world models for faster planning. Together they signal a shift toward data\u2011efficient, real\u2011robot\u2011ready manipulation pipelines.",
+  "report": "## SafeWorld\u2011Nvidia Safety Benchmark\n\n### The Breakthrough\nSafeWorld and Nvidia released the first public safety benchmark for AI\u2011driven robots, built on Nvidia\u2019s Isaac Lab\u2011Arena and able to replay failure conditions hundreds of thousands of times in a virtual workplace, scoring task completion, people awareness, and stopping speed.\n\n### The Caveats\nIt is evaluated only in simulation with no hardware trials, so its claim of a general safety test remains unverified.\n\n## NablaMimic Ultra\u2011Efficient Humanoid Control\n\n### The Breakthrough\nNablaMimic trains a humanoid control policy that tracks 40 motion\u2011capture clips in under 5\u202fminutes on a single RTX\u202fPRO\u202f6000 GPU by using exact simulator gradients from the NablaEngine, achieving 633\u00d7 speed\u2011up over PPO and 41\u00d7 over SuperMimic with 20\u202f% higher return.\n\n### The Caveats\nThe gains are shown only in simulation on a single dataset, without real\u2011world robot experiments.\n\n## LingBot\u2011Map\u00a02.0 Streaming SLAM\n\n### The Breakthrough\nLingBot\u2011Map\u202f2.0 provides causal online streaming SLAM that jointly predicts poses, depth, and confidence per frame, cutting sequence\u2011averaged Sim(3)\u2011aligned ATE by ~30\u202f% on KITTI (17.56\u202fm vs 24.07\u202fm) and halving error on VBR compared to its predecessor.\n\n### The Caveats\nThe drift reduction is demonstrated only on recorded datasets, with no hardware latency measurements or robot deployment.\n\n## OpenHUTB/hutb Simulation Platform\n\n### The Breakthrough\nOpenHUTB/hutb extends the Carla/Unreal Engine simulator with plug\u2011ins for VR driving, aerial and underwater agents and a Python API, offering a one\u2011command installer and bundled assets for rapid setup on Windows and Linux.\n\n### The Caveats\nIt provides no quantitative evaluation or baseline comparisons, leaving its performance unproven.\n\n## Amazon Ergo Open\u2011Weight LLM\n\n### The Breakthrough\nAmazon unveiled Ergo, a lightweight open\u2011weight LLM that runs efficiently on commodity hardware, with lower inference latency and compute cost, and released the model weights on Hugging Face for local deployment.\n\n### The Caveats\nThe claimed speed and cost advantages lack benchmark data or comparisons to existing models.\n\n## Phil\u202fKoopman Robotaxi Safety Interview\n\n### The Breakthrough\nIn an interview, Phil\u202fKoopman discusses safety engineering practices and regulatory concerns for robotaxi deployments, emphasizing systematic safety analysis.\n\n### The Caveats\nThe discussion offers only anecdotal viewpoints with no independent data or concrete evidence.\n\n## China Humanoid Robot Export Controls\n\n### The Breakthrough\nChina\u2019s Commerce Ministry imposed export controls effective Dec\u202f29 on humanoid robots weighing \u226580\u202fkg (with battery) or \u226565\u202fkg (without), operating in extreme temperatures or exceeding speed limits, targeting both hardware and software stacks.\n\n### The Caveats\nThe regulation is announced without empirical evidence of its impact on robot makers or the compliance burden.\n\n### Priority\nThe SafeWorld\u2011Nvidia benchmark gives the robotics community its first repeatable, large\u2011scale safety test, making it the most actionable development today.\n\n### One action\nRun the SafeWorld benchmark on your robot\u2019s simulation stack to obtain an early safety score.\n\n### What to watch\nMultiple new simulation\u2011focused tools are emerging: SafeWorld\u2019s safety benchmark, NablaMimic\u2019s ultra\u2011fast differentiable training, and LingBot\u2011Map\u2019s streaming SLAM. Together they signal a shift toward rapid, data\u2011driven evaluation of safety, control, and perception, but all remain simulation\u2011only and will need hardware validation to prove real\u2011world impact.",
   "themes": [
-    "legged-robots",
-    "manipulation",
+    "safety",
     "simulation",
-    "tooling",
-    "regulation"
+    "humanoid",
+    "slam"
   ],
-  "source_count": 11,
+  "source_count": 7,
   "section_urls": [
-    "https://techxplore.com/news/2026-11-ai-robot-dog-solo-hike.html",
-    "https://arxiv.org/abs/2611.39194",
-    "https://arxiv.org/abs/2611.39249",
-    "https://arxiv.org/abs/2611.39251",
-    "https://arxiv.org/abs/2611.39215",
+    "https://thenextweb.com/news/safeworld-nvidia-robot-safety-benchmark",
+    "https://github.com/sailab-ai/NablaMimic",
     "https://github.com/Robbyant/lingbot-map-v2",
-    "https://nylon.grandtheorem.com/",
-    "https://github.com/harry7557558/spirula-studio",
-    "https://github.com/livekit/ros-portal",
-    "https://www.engadget.com/2330261/samsung-will-reportedly-reveal-its-first-humanoid-robot-at-ces/",
-    "https://www.botsylvania.com/news/china-just-put-export-controls-on-robot-dogs-how-u-s-unitree-prices-and-shipping-could-be-affected"
+    "https://github.com/OpenHUTB/hutb",
+    "https://www.aboutamazon.com/amazon-ergo",
+    "https://cacm.acm.org/practice/interviews-in-practice-an-in-depth-discussion-with-phil-koopman/",
+    "https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html"
   ],
   "section_titles": [
-    "ROAM lets ANYmal D hike 6.3\u202fmi autonomously in Swiss Alps",
-    "ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video",
-    "Contrastive Direction Steering boosts hidden skills in generalist robot policies",
-    "STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World",
-    "ActPrune: Action\u2011Sensitive Pruning of Gaussian World Models for Robotic Manipulation",
-    "LingBot-Map 2.0: Geometric Streaming Base Model for Causal Online 3D Reconstruction",
-    "Nylon Robotics SDK: bare\u2011metal development on Raspberry\u202fPi without Linux",
-    "Spirula Studio: Cross\u2011vendor 3D Gaussian Splatting trainer from video to mesh",
-    "ROS Portal: bridge ROS\u202f2 graphs to LiveKit real\u2011time network",
-    "Samsung to Unveil First Humanoid Robot with Advanced Hand Manipulation at CES 2027",
-    "China imposes export controls on robot dogs, impacting Unitree pricing"
+    "SafeWorld and Nvidia launch safety benchmark for AI-powered robots",
+    "NablaMimic: Ultra\u2011Efficient Humanoid Control with Differentiable Simulation",
+    "LingBot-Map 2.0: Causal Streaming 3D Reconstruction with Reduced Drift",
+    "OpenHUTB/hutb: Human\u2011Vehicle Simulator extending Carla with VR, underwater & UAV support",
+    "Amazon releases Ergo: a fast, cost\u2011effective open\u2011weights model",
+    "Phil Koopman interview on robotaxis, cyber\u2011physical systems and safety engineering",
+    "China to restrict exports of large humanoid robots and related tech"
   ],
-  "generated_at": "2026-12-01T04:08:33.884058+00:00",
+  "generated_at": "2026-12-02T11:58:54.114212+00:00",
   "run_times": {
-    "orchestrator": "2026-12-01T04:08:33.884058+00:00",
-    "hn": "2026-12-01T03:59:27.719903+00:00",
-    "arxiv": "2026-12-01T04:00:08.221026+00:00",
-    "github": "2026-12-01T04:01:10.786369+00:00",
-    "research_desk": "2026-12-01T04:06:16.570714+00:00"
+    "orchestrator": "2026-12-02T11:58:54.114212+00:00",
+    "hn": "2026-12-02T11:53:06.052841+00:00",
+    "arxiv": "2026-12-02T11:58:54.114212+00:00",
+    "github": "2026-12-02T11:54:03.325262+00:00",
+    "research_desk": "2026-12-02T11:57:29.355369+00:00"
   }
 }
