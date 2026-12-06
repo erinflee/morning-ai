@@ -1,40 +1,45 @@
 {
   "title": "Morning Robotics Scan",
-  "report": "## Workspace Models boost robot arm speed and accuracy\n\n### The Breakthrough\nMIT CSAIL and CMU introduced Workspace Models, a system that offloads long\u2011term visual memory from large vision\u2011language models into compact latent\u2011vector modules. The lightweight policy reads these vectors in milliseconds, eliminating on\u2011the\u2011fly VLM queries, and achieved 92% success on a pick\u2011and\u2011place task\u2014a 25\u2011point accuracy boost over the prior baseline.\n\n### The Caveats\nThe system is only demonstrated on a single block\u2011placement task with one arm, so its applicability to dynamic, multi\u2011object environments remains unverified.\n\n## Universal Robots adds native Inbolt 3D vision to CB7 controller\n\n### The Breakthrough\nInbolt\u2019s 3D vision pipeline (200\u202fms part detection, 0.5\u20110.7\u202fmm repeatability) now runs directly on the Gen\u202f7 CB7 controller, leveraging its 40% higher compute. In a Stellantis engine\u2011tightening cell bolt non\u2011engagement dropped from 2.55% to 0.24%, a 91% reduction.\n\n### The Caveats\nThe error reduction is shown only against UR\u2019s own prior lift\u2011and\u2011locate setup in a single cell, with no broader benchmark comparison.\n\n## Language to Co\u2011Design (L2D) turns text prompts into robot designs\n\n### The Breakthrough\nL2D takes a natural\u2011language prompt and an initial prototype, then generates an optimized mechanical design and controller, producing 3\u2011D\u2011printable parts without any training. The pipeline is demonstrated across five robot families and validated on two real\u2011hardware tasks.\n\n### The Caveats\nThe paper provides no quantitative baseline comparisons to existing co\u2011design methods, leaving claimed advantages unverified.\n\n## RoboLINE interaction\u2011aware navigation from egocentric videos\n\n### The Breakthrough\nRoboLINE learns from egocentric multi\u2011human videos, using visual and spatial\u2011audio cues to forecast speaker gaze and decouple orientation from navigation. It runs at 10\u202fFPS, forecasts gaze in <100\u202fms, and achieves state\u2011of\u2011the\u2011art collision\u2011free arrival and timely speaker orientation in unseen scenes.\n\n### The Caveats\nPerformance is unsupported by any comparison to existing baselines.\n\n## DexNDF object\u2011aware geometric dexterous hand priors\n\n### The Breakthrough\nDexNDF introduces a cross\u2011embodiment geometric neural distance field with a TorusHand representation and a lightweight adapter that zero\u2011shot transfers to unseen robot hands, improving pose denoising, grasp generation, and model\u2011predictive control across six training hands.\n\n### The Caveats\nReported gains are unsubstantiated because the paper does not compare against any existing baselines.\n\n## DisasterWorld benchmark for survivor search\n\n### The Breakthrough\nDisasterWorld offers a procedurally generated benchmark of 120 environments covering diverse disaster types, with physics\u2011settled debris, survivor placements, and fixed mission budgets. It provides time\u2011sensitive metrics such as discovery rate and path efficiency for repeatable evaluation of end\u2011to\u2011end search pipelines.\n\n### The Caveats\nThe paper introduces the benchmark but provides no empirical robot system experiments or real\u2011world trials.\n\n## Open Reality View streams photorealistic 3D world from vehicle cameras\n\n### The Breakthrough\nThe repository builds a streaming Gaussian map from surround\u2011camera streams that remains causal and integrates moving objects, enabling free\u2011camera navigation and photorealistic video at ~0.2\u202ffps; offline rendering takes 30\u201150\u202fminutes per 16\u2011second clip on a DGX Spark.\n\n### The Caveats\nNo quantitative quality or perception metrics are provided, nor any comparison to existing view\u2011synthesis baselines.\n\n## Ukraine quadruples battlefield robot missions with amphibious UGVs\n\n### The Breakthrough\nUkraine\u2019s armed forces fielded amphibious UGVs capable of traversing land and water, completing a 40\u202fkm combined\u2011terrain delivery mission, while robotic resupply and evacuation missions rose fourfold to over 31\u202fk in October 2026.\n\n### The Caveats\nThe report offers no independent verification of the mission surge or the combat effectiveness of the amphibious UGVs.\n\n### Priority\nWorkspace Models demonstrates a concrete memory architecture that dramatically boosts manipulation speed and accuracy, offering an immediately applicable technique for many robot perception pipelines.\n\n### One action\nExplore adding lightweight latent\u2011memory modules to your robot\u2019s vision system to cut inference latency and improve task success rates.",
+  "report": "## RoboScout Disaster Triage\n\n### The Breakthrough\nRoboScout combined aerial drones with three Boston Dynamics Spot robots to conduct rapid casualty detection, bleeding and airway spotting, and remote vital\u2011sign measurement within a five\u2011minute window. The integrated system outperformed a baseline of two human medics across staged disaster scenarios, showcasing a concrete hardware solution for emergency response.\n\n### The Caveats\nThe advantage is demonstrated only in a controlled DARPA simulation with no real\u2011world field trials.\n\n## Language\u2011to\u2011Co\u2011Design (L2D)\n\n### The Breakthrough\nL2D converts a natural\u2011language prompt into an optimized robot design, controller, and printable parts without any training, covering kinematics, actuators, added joints, and contact geometries across multiple robot families. The pipeline optimizes components in physics simulation, 3D\u2011prints them, and deploys them on real hardware for two validated tasks.\n\n### The Caveats\nNo quantitative comparison to existing co\u2011design or learning\u2011based baselines is provided.\n\n## DexNDF Hand Priors\n\n### The Breakthrough\nDexNDF learns a geometric neural distance field that jointly models hand joint manifolds (TorusHand) and object geometry, enabling zero\u2011shot transfer to unseen robot hands via a lightweight adapter and shared embeddings.\n\n### The Caveats\nThe paper reports performance gains but cites no baselines for comparison.\n\n## RoboLINE Social Navigation\n\n### The Breakthrough\nRoboLINE fuses 3D visual perception with spatial audio to forecast speaker gaze under 100\u202fms, generating Look controls while navigating; it achieves state\u2011of\u2011the\u2011art collision\u2011free arrival and timely speaker orientation in zero\u2011shot simulated scenes.\n\n### The Caveats\nNo comparison against existing navigation or interaction baselines is presented.\n\n## DisasterWorld Benchmark\n\n### The Breakthrough\nDisasterWorld procedurally generates 120 physics\u2011accurate urban and suburban disaster scenes with exact ground\u2011truth survivor annotations and time\u2011sensitive metrics, standardizing a fixed mission budget for systematic evaluation of multi\u2011robot survivor search.\n\n### The Caveats\nThe paper provides no baseline algorithms or comparative results.\n\n## Bear\u2011Deterrent Robotic Dog\n\n### The Breakthrough\nA rugged quadruped robot shaped like a dog patrols outdoor areas, using motion, sounds, and visual cues to frighten bears while autonomously navigating large zones without human operators.\n\n### The Caveats\nNo field trials or performance metrics confirm its effectiveness at deterring bears.\n\n## AgentEnv Framework\n\n### The Breakthrough\nAgentEnv offers an open SDK and Docker\u2011based runtime that packages reinforcement\u2011learning environments as versioned services with automatic scoring, supporting plugins and Hugging Face Hub bundles for reproducible embodied\u2011AI experiments.\n\n### The Caveats\nThe repository provides no formal evaluation or benchmark comparison.\n\n## Autonomous Vehicle Control Guide\n\n### The Breakthrough\nThe repository supplies a modular Python simulation suite and textbook that let users swap localization, planning, and control algorithms (e.g., EKF, UKF, particle filter) within a unified self\u2011driving stack, enabling side\u2011by\u2011side comparisons.\n\n### The Caveats\nNo quantitative benchmarks are offered to validate the modular architecture.\n\n## Spirula Studio 3DGS\n\n### The Breakthrough\nSpirula Studio trains up to 10\u202fmillion 3D Gaussian splats in 8\u202fGB VRAM using a hybrid MCMC/IGS+/MRNF pipeline, running cross\u2011vendor via Vulkan without Python or external SfM tools, and outputs textured meshes directly.\n\n### The Caveats\nOnly visual examples are shown; no quantitative baseline comparisons are provided.\n\n## Chinese Humanoid Soldier Video\n\n### The Breakthrough\nA promotional video unveils a new humanoid robot intended for combat roles, highlighting the escalating U.S.\u2013China military robotics race.\n\n### The Caveats\nNo technical specifications, performance data, or operational testing are presented.\n\n## Robot Olympics Physical Intelligence\n\n### The Breakthrough\nA deep\u2011dive article surveys \u201cphysical intelligence\u201d trends showcased at the Robot Olympics, discussing emerging benchmarks for embodied AI and mechanical skill.\n\n### The Caveats\nThe piece provides no concrete evidence, benchmarks, or evaluation of the claimed advances.\n\n### Priority\nRoboScout\u2019s integrated drone\u2011Spot system already outperforms human medics in a realistic disaster scenario, making it the most immediate indicator of near\u2011term impact for rescue robotics.\n\n### One action\nWatch the DARPA Triage Challenge video and review RoboScout\u2019s drone\u2011ground architecture for ideas to augment your own emergency\u2011response robots.\n\n### What to watch\nBoth RoboScout\u2019s fielded system and the DisasterWorld benchmark target post\u2011disaster survivor search, but RoboScout proves a hardware solution while DisasterWorld offers a scalable simulation platform; tracking progress in both domains will reveal how quickly simulated advances translate to real\u2011world deployments.",
   "themes": [
-    "memory",
-    "vision",
-    "design",
+    "disaster response",
+    "manipulation",
     "navigation",
-    "manipulation"
+    "simulation"
   ],
-  "source_count": 8,
+  "source_count": 11,
   "section_urls": [
-    "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
-    "https://www.ctrltechdaily.com/universal-robots-inbolt-native-3d-vision-cb7-controller/",
+    "https://arstechnica.com/science/2026/12/robot-dogs-and-drones-win-darpas-disaster-triage-challenge/",
     "https://arxiv.org/abs/2612.06259",
-    "https://arxiv.org/abs/2612.06297",
     "https://arxiv.org/abs/2612.06306",
+    "https://arxiv.org/abs/2612.06297",
     "https://arxiv.org/abs/2612.06219",
-    "https://github.com/niconielsen32/open-reality-view",
-    "https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs/"
+    "https://japannews.yomiuri.co.jp/science-nature/technology/20261018-354306/",
+    "https://github.com/scaleapi/agentenv-framework",
+    "https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide",
+    "https://github.com/harry7557558/spirula-studio",
+    "https://www.youtube.com/watch?v=9GuQpwsdQU0",
+    "https://generalrobots.substack.com/p/physical-intelligence-wins-the-olympics"
   ],
   "section_titles": [
-    "Workspace Models: lightweight memory modules boost robot arm speed and accuracy",
-    "Universal Robots adds native Inbolt 3D vision to CB7 controller",
-    "Language to Co-Design (L2D): Turning Text Prompts into Optimized Robot Designs",
-    "RoboLINE: Interaction\u2011aware navigation learned from egocentric human videos",
-    "DexNDF: Object\u2011Aware Geometric Dexterous Hand Priors",
+    "RoboScout\u2019s robot dogs and drones win DARPA\u2019s disaster triage challenge",
+    "Language to Co-Design (L2D): Training\u2011Free Prompt\u2011Driven Robot Design",
+    "DexNDF: Object-Aware Geometric Dexterous Hand Priors",
+    "RoboLINE: Interaction\u2011Aware Navigation Learned from Egocentric Human Videos",
     "DisasterWorld: A Benchmark for Survivor Search in Immediate Post-Disaster Response",
-    "Open Reality View: streaming photorealistic 3D world from vehicle surround cameras",
-    "Ukraine quadruples battlefield robot missions in 2026, amphibious UGVs debut"
+    "Robotic dog built in Akita, Japan to scare off bears",
+    "AgentEnv Framework: Open\u2011source SDK for building, deploying, and evaluating agentic RL environments",
+    "AutonomousVehicleControlBeginnersGuide: Python simulations & open textbook for self\u2011driving car algorithms",
+    "Spirula Studio: cross\u2011vendor 3D Gaussian Splatting trainer from video to mesh",
+    "China unveils humanoid robot soldier amid U.S. arms race",
+    "Physical Intelligence Wins the Robot Olympics: Deep Dive"
   ],
-  "generated_at": "2026-12-04T21:39:06.544814+00:00",
+  "generated_at": "2026-12-06T21:30:31.738040+00:00",
   "run_times": {
-    "orchestrator": "2026-12-04T21:39:06.544814+00:00",
-    "hn": "2026-12-04T21:31:53.533737+00:00",
-    "arxiv": "2026-12-04T21:32:44.043532+00:00",
-    "github": "2026-12-04T21:33:38.095330+00:00",
-    "research_desk": "2026-12-04T21:36:38.265885+00:00"
+    "orchestrator": "2026-12-06T21:30:31.738040+00:00",
+    "hn": "2026-12-06T21:23:19.386200+00:00",
+    "arxiv": "2026-12-06T21:23:55.641699+00:00",
+    "github": "2026-12-06T21:24:58.429838+00:00",
+    "research_desk": "2026-12-06T21:29:06.593418+00:00"
   }
 }
