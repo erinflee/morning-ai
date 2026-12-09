@@ -1,45 +1,41 @@
 {
   "title": "Morning Robotics Scan",
-  "report": "## RoboScout Disaster Triage\n\n### The Breakthrough\nRoboScout combined aerial drones with three Boston Dynamics Spot robots to conduct rapid casualty detection, bleeding and airway spotting, and remote vital\u2011sign measurement within a five\u2011minute window. The integrated system outperformed a baseline of two human medics across staged disaster scenarios, showcasing a concrete hardware solution for emergency response.\n\n### The Caveats\nThe advantage is demonstrated only in a controlled DARPA simulation with no real\u2011world field trials.\n\n## Language\u2011to\u2011Co\u2011Design (L2D)\n\n### The Breakthrough\nL2D converts a natural\u2011language prompt into an optimized robot design, controller, and printable parts without any training, covering kinematics, actuators, added joints, and contact geometries across multiple robot families. The pipeline optimizes components in physics simulation, 3D\u2011prints them, and deploys them on real hardware for two validated tasks.\n\n### The Caveats\nNo quantitative comparison to existing co\u2011design or learning\u2011based baselines is provided.\n\n## DexNDF Hand Priors\n\n### The Breakthrough\nDexNDF learns a geometric neural distance field that jointly models hand joint manifolds (TorusHand) and object geometry, enabling zero\u2011shot transfer to unseen robot hands via a lightweight adapter and shared embeddings.\n\n### The Caveats\nThe paper reports performance gains but cites no baselines for comparison.\n\n## RoboLINE Social Navigation\n\n### The Breakthrough\nRoboLINE fuses 3D visual perception with spatial audio to forecast speaker gaze under 100\u202fms, generating Look controls while navigating; it achieves state\u2011of\u2011the\u2011art collision\u2011free arrival and timely speaker orientation in zero\u2011shot simulated scenes.\n\n### The Caveats\nNo comparison against existing navigation or interaction baselines is presented.\n\n## DisasterWorld Benchmark\n\n### The Breakthrough\nDisasterWorld procedurally generates 120 physics\u2011accurate urban and suburban disaster scenes with exact ground\u2011truth survivor annotations and time\u2011sensitive metrics, standardizing a fixed mission budget for systematic evaluation of multi\u2011robot survivor search.\n\n### The Caveats\nThe paper provides no baseline algorithms or comparative results.\n\n## Bear\u2011Deterrent Robotic Dog\n\n### The Breakthrough\nA rugged quadruped robot shaped like a dog patrols outdoor areas, using motion, sounds, and visual cues to frighten bears while autonomously navigating large zones without human operators.\n\n### The Caveats\nNo field trials or performance metrics confirm its effectiveness at deterring bears.\n\n## AgentEnv Framework\n\n### The Breakthrough\nAgentEnv offers an open SDK and Docker\u2011based runtime that packages reinforcement\u2011learning environments as versioned services with automatic scoring, supporting plugins and Hugging Face Hub bundles for reproducible embodied\u2011AI experiments.\n\n### The Caveats\nThe repository provides no formal evaluation or benchmark comparison.\n\n## Autonomous Vehicle Control Guide\n\n### The Breakthrough\nThe repository supplies a modular Python simulation suite and textbook that let users swap localization, planning, and control algorithms (e.g., EKF, UKF, particle filter) within a unified self\u2011driving stack, enabling side\u2011by\u2011side comparisons.\n\n### The Caveats\nNo quantitative benchmarks are offered to validate the modular architecture.\n\n## Spirula Studio 3DGS\n\n### The Breakthrough\nSpirula Studio trains up to 10\u202fmillion 3D Gaussian splats in 8\u202fGB VRAM using a hybrid MCMC/IGS+/MRNF pipeline, running cross\u2011vendor via Vulkan without Python or external SfM tools, and outputs textured meshes directly.\n\n### The Caveats\nOnly visual examples are shown; no quantitative baseline comparisons are provided.\n\n## Chinese Humanoid Soldier Video\n\n### The Breakthrough\nA promotional video unveils a new humanoid robot intended for combat roles, highlighting the escalating U.S.\u2013China military robotics race.\n\n### The Caveats\nNo technical specifications, performance data, or operational testing are presented.\n\n## Robot Olympics Physical Intelligence\n\n### The Breakthrough\nA deep\u2011dive article surveys \u201cphysical intelligence\u201d trends showcased at the Robot Olympics, discussing emerging benchmarks for embodied AI and mechanical skill.\n\n### The Caveats\nThe piece provides no concrete evidence, benchmarks, or evaluation of the claimed advances.\n\n### Priority\nRoboScout\u2019s integrated drone\u2011Spot system already outperforms human medics in a realistic disaster scenario, making it the most immediate indicator of near\u2011term impact for rescue robotics.\n\n### One action\nWatch the DARPA Triage Challenge video and review RoboScout\u2019s drone\u2011ground architecture for ideas to augment your own emergency\u2011response robots.\n\n### What to watch\nBoth RoboScout\u2019s fielded system and the DisasterWorld benchmark target post\u2011disaster survivor search, but RoboScout proves a hardware solution while DisasterWorld offers a scalable simulation platform; tracking progress in both domains will reveal how quickly simulated advances translate to real\u2011world deployments.",
+  "report": "## MIT Insect\u2011Scale Flapping\u2011Wing Robot\n\n### The Breakthrough\nMIT researchers built a 1.29\u202fg flapping\u2011wing robot with a lift\u2011to\u2011weight ratio of 1.9, integrating thin\u2011film PCBs that host an IMU, Time\u2011of\u2011Flight, optical\u2011flow sensor and a dual\u2011core MCU, enabling closed\u2011loop hover, trajectory following and landing on a sunflower without a tether.\n\n### The Caveats\nThe flight demos are limited to brief indoor tests with no quantitative benchmark or comparison to existing micro\u2011fliers.\n\n## Amazon Wheeled\u2011Legged Delivery Robots\n\n### The Breakthrough\nAmazon\u2019s co\u2011pilot robots combine motorized wheels with four articulated legs, allowing fast rolling on flat pavement and stepping over curbs, and are deployed from delivery vans to make parallel porch drops while human operators supervise.\n\n### The Caveats\nThe rollout is based on a company announcement with informal observations and no quantitative performance metrics.\n\n## SpaVLA: Explicit 3D Spatial Understanding for Robotic Manipulation\n\n### The Breakthrough\nSpaVLA adds a 3D\u2011aware module to a pretrained vision\u2011language model and is trained on the ManiSpatial\u2011565K dataset, achieving 48.6% on MMSI\u2011Bench, 95.1% on MindCube, 83.1% manipulation success on a Google Robot in SimplerEnv Visual Matching, and 65.6% on SimplerEnv\u2011Spatial tasks.\n\n### The Caveats\nThe paper does not compare against existing vision\u2011language or spatial\u2011reasoning baselines, so improvements are unverified.\n\n## R\u2011HDLO: Routing Hollow Deformable Linear Objects\n\n### The Breakthrough\nR\u2011HDLO learns an object\u2011centric graph dynamics model from multiple simulators and integrates it with sampling\u2011based MPC, reaching 81.3% routing success in simulation, 62.5% on a real robot, and replanning in ~1\u202f\u00b5s per step\u2014280\u00d7 faster than direct simulation.\n\n### The Caveats\nReal\u2011world results are reported on only two routing tasks, limiting evidence of broader reliability.\n\n## ContactForge: Amortizing Dexterous Skill Learning\n\n### The Breakthrough\nContactForge trains a shared differentiable contact\u2011centric world model from human demos and optimizes policies via gradient descent through imagined rollouts, yielding noticeable speed\u2011ups on pick\u2011and\u2011place and in\u2011hand rotation tasks compared to training each policy from scratch.\n\n### The Caveats\nNo baseline comparison is provided, leaving actual performance gains unclear.\n\n## STEMFly: Enhancing UAV Vision\u2011Language Navigation\n\n### The Breakthrough\nSTEMFly incorporates depth and inertial cues, temporally diverse frame selection, and episodic memory retrieval, improving OpenUAV benchmark results by +7.89% SR, +6.32% SPL, and reducing navigation error by 9.25\u202fmm on the Test Unseen Object split.\n\n### The Caveats\nResults are shown only in simulation with no real\u2011world UAV flights or component ablations.\n\n## OpenHarness: Unified Command Center for AI Coding Agents\n\n### The Breakthrough\nOpenHarness is a TypeScript app that runs multiple AI coding agents across machines via encrypted ChaCha20\u2011Poly1305 WebRTC links, achieving 11\u201113\u202fms median UI latency on an M2\u202fMax while using <0.1\u202f% CPU core and 304\u202fMiB RAM.\n\n### The Caveats\nLatency is measured only on a single desktop and lacks comparison to existing orchestration tools.\n\n## Vestra: 191\u2011Class Open\u2011Vocabulary Detection in the Browser\n\n### The Breakthrough\nVestra combines YOLO\u2011World v2\u2011S with a COCO\u2011trained YOLO model into a 62\u202fMB ONNX file executed via WebAssembly, delivering 47\u2011164\u202fms per 480\u00d7480 image on a 32\u2011core CPU and 1.6\u20113.5\u202fms single\u2011threaded in\u2011browser inference.\n\n### The Caveats\nOnly inference speed is reported; accuracy metrics and baseline comparisons are missing.\n\n## Paracosm: TypeScript Digital\u2011Twin API for AI\u2011Driven What\u2011If Simulation\n\n### The Breakthrough\nParacosm compiles JSON or prompt\u2011based scenarios into deterministic, byte\u2011for\u2011byte runs using a deterministic kernel and an LLM\u2011driven Event Director, exposing a REST API for rapid counterfactual analysis of multi\u2011agent systems.\n\n### The Caveats\nThe library provides no quantitative benchmarks or comparisons to existing simulation frameworks.\n\n### Priority\nThe MIT insect\u2011scale flapping\u2011wing robot showcases tangible hardware progress with onboard perception, making it the most compelling breakthrough to start the day.\n\n### One action\nReview the MIT wing\u2011geometry and thin\u2011film PCB design files to inform your own micro\u2011drone prototype development.\n\n### What to watch\nManipulation research is diversifying: SpaVLA pushes language\u2011guided 3D spatial reasoning, R\u2011HDLO targets deformable object routing with learned graph dynamics, and ContactForge aims to amortize dexterous skill learning via a shared contact model. Follow how each approach balances simulation benchmarks with real\u2011world validation.",
   "themes": [
-    "disaster response",
+    "micro-aerial",
     "manipulation",
-    "navigation",
-    "simulation"
+    "vision-language",
+    "tooling"
   ],
-  "source_count": 11,
+  "source_count": 9,
   "section_urls": [
-    "https://arstechnica.com/science/2026/12/robot-dogs-and-drones-win-darpas-disaster-triage-challenge/",
-    "https://arxiv.org/abs/2612.06259",
-    "https://arxiv.org/abs/2612.06306",
-    "https://arxiv.org/abs/2612.06297",
-    "https://arxiv.org/abs/2612.06219",
-    "https://japannews.yomiuri.co.jp/science-nature/technology/20261018-354306/",
-    "https://github.com/scaleapi/agentenv-framework",
-    "https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide",
-    "https://github.com/harry7557558/spirula-studio",
-    "https://www.youtube.com/watch?v=9GuQpwsdQU0",
-    "https://generalrobots.substack.com/p/physical-intelligence-wins-the-olympics"
+    "https://hackaday.com/2026/12/07/building-a-self-contained-paperclip-weight-flying-robot/",
+    "https://www.botsylvania.com/news/amazon-delivery-robots-deployed-in-austin",
+    "https://arxiv.org/abs/2612.11628",
+    "https://arxiv.org/abs/2612.11634",
+    "https://arxiv.org/abs/2612.11705",
+    "https://arxiv.org/abs/2612.11683",
+    "https://github.com/autonomous-ai/openharness",
+    "https://github.com/borealisalastor-byte/ai-vision-lab",
+    "https://github.com/framerslab/paracosm"
   ],
   "section_titles": [
-    "RoboScout\u2019s robot dogs and drones win DARPA\u2019s disaster triage challenge",
-    "Language to Co-Design (L2D): Training\u2011Free Prompt\u2011Driven Robot Design",
-    "DexNDF: Object-Aware Geometric Dexterous Hand Priors",
-    "RoboLINE: Interaction\u2011Aware Navigation Learned from Egocentric Human Videos",
-    "DisasterWorld: A Benchmark for Survivor Search in Immediate Post-Disaster Response",
-    "Robotic dog built in Akita, Japan to scare off bears",
-    "AgentEnv Framework: Open\u2011source SDK for building, deploying, and evaluating agentic RL environments",
-    "AutonomousVehicleControlBeginnersGuide: Python simulations & open textbook for self\u2011driving car algorithms",
-    "Spirula Studio: cross\u2011vendor 3D Gaussian Splatting trainer from video to mesh",
-    "China unveils humanoid robot soldier amid U.S. arms race",
-    "Physical Intelligence Wins the Robot Olympics: Deep Dive"
+    "MIT builds 1.29\u202fg flapping\u2011wing micro aerial robot that hovers and navigates",
+    "Amazon tests wheeled\u2011legged delivery robots in Austin",
+    "SpaVLA: Explicit 3D Spatial Understanding for Robotic Manipulation",
+    "R\u2011HDLO: Learning Predictive Dynamics for Routing Hollow Deformable Linear Objects",
+    "ContactForge: Amortizing Dexterous Skill Learning via a Shared Contact-Centric World Model",
+    "STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory",
+    "OpenHarness: unified command center for AI coding agents across machines",
+    "Vestra: 191\u2011class open\u2011vocabulary object detection runs in\u2011browser via YOLO\u2011World and ONNX Runtime",
+    "paracosm: TypeScript digital\u2011twin API for AI\u2011driven what\u2011if scenario simulation"
   ],
-  "generated_at": "2026-12-06T21:30:31.738040+00:00",
+  "generated_at": "2026-12-09T00:18:06.943743+00:00",
   "run_times": {
-    "orchestrator": "2026-12-06T21:30:31.738040+00:00",
-    "hn": "2026-12-06T21:23:19.386200+00:00",
-    "arxiv": "2026-12-06T21:23:55.641699+00:00",
-    "github": "2026-12-06T21:24:58.429838+00:00",
-    "research_desk": "2026-12-06T21:29:06.593418+00:00"
+    "orchestrator": "2026-12-09T00:18:06.943743+00:00",
+    "hn": "2026-12-09T00:11:16.827424+00:00",
+    "arxiv": "2026-12-09T00:12:03.489075+00:00",
+    "github": "2026-12-09T00:13:05.160554+00:00",
+    "research_desk": "2026-12-09T00:17:25.568515+00:00"
   }
 }
