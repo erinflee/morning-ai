@@ -1,43 +1,38 @@
 {
   "title": "Morning Robotics Scan",
-  "report": "## Ash-Droid on Jetson\n\n### The Breakthrough\nThe team deployed Ash\u2011Droid, a 1.51\u202fB\u2011parameter vision\u2011language\u2011action model, on an 8\u202fGB Jetson Orin Nano to control a low\u2011cost SO\u20111101 arm. By pruning a 3.62\u202fB model and using a MuJoCo digital twin with photorealistic re\u2011rendering, they generated simulation data that transferred to the real robot, which placed a pen in a mug and handed a snack bar.\n\n### The Caveats\nOnly two ad\u2011hoc demos are shown and no systematic success\u2011rate or robustness evaluation is provided.\n\n## Act2See memory for manipulation\n\n### The Breakthrough\nAct2See builds an explicit URDF memory of an articulated object's geometry and joints, continuously refined from RGB\u2011D observations and tool\u2011center\u2011point trajectories. The evolving memory guides a language\u2011conditioned planner that decides when to gather more evidence or manipulate, enabling successful drawer and door opening on a real robot.\n\n### The Caveats\nResults are based on nine qualitative trials with no comparison to existing vision\u2011language baselines.\n\n## UMI-101 camera\u2011only pipeline\n\n### The Breakthrough\nUMI\u2011101 captures hand\u2011demonstrations using only the wrist\u2011mounted USB camera of a SO\u20111101 arm, extracting 6\u2011DoF poses via monocular SLAM (DROID\u2011W) enhanced by Depth Anything\u202f3 and metric scaling from an AprilTag sheet or a learned scale model. The derived dataset trains a policy that runs on the arm without extra calibration.\n\n### The Caveats\nDemonstrated on a single arm with a hand\u2011picked task; no quantitative success rates or baselines are reported.\n\n## L1FT one\u2011step action prediction\n\n### The Breakthrough\nL1FT fine\u2011tunes pretrained world\u2011action models with an L1 loss to predict a single denoised action chunk, removing iterative denoising and achieving up to 4.3\u00d7 faster inference (15.6\u201324.4\u00d7 with acceleration) while improving success on RoboTwin\u202f2.0 benchmarks.\n\n### The Caveats\nReal\u2011world validation is limited to a single dynamic\u2011grasp experiment, leaving broader applicability unproven.\n\n## Cardea imagination gate\n\n### The Breakthrough\nCardea introduces an imagination gate that linearly blends attention between a frozen imagined\u2011future representation and a video\u2011free policy, learning the gate value from task\u2011success signals. It reaches 63.8% success on seven RoboTwin\u202f2.0 tasks (vs\u202f59.7% best fixed) and 45% on a real robot (vs\u202f25%/30% baselines).\n\n### The Caveats\nEvaluated on only seven simulated tasks and one real\u2011robot setup, with no tests on other platforms.\n\n## Tesla Robotaxi suspended\n\n### The Breakthrough\nTesla halted its Cybercab service in Round Rock after a robotaxi collided with a highway guardrail despite clear lane markings, marking the first full\u2011autonomy (no steering wheel) incident in the region.\n\n### The Caveats\nThe crash is an isolated event with no systematic testing or baseline comparison, offering limited evidence of a software decision failure.\n\n## MOSAIC benchmark & ReWAM\n\n### The Breakthrough\nMOSAIC evaluates late\u2011bound manipulation where robots must act after gathering experience before receiving an instruction. ReWAM stores full visual histories and sparsely retrieves task\u2011relevant chunks at inference, keeping latency constant as history grows.\n\n### The Caveats\nResults are confined to simulation; no real\u2011world robot experiments are presented.\n\n## Mighty Pro sensor module\n\n### The Breakthrough\nMighty Pro integrates a 1280\u00d7800 global\u2011shutter RGB camera, a 2.3k\u2011zone dToF LiDAR, and on\u2011board 6\u2011DoF visual\u2011inertial odometry, delivering synchronized 30\u202ffps RGB\u2011depth streams and hardware FSYNC for multi\u2011camera arrays.\n\n### The Caveats\nNo performance metrics, latency, accuracy, or real\u2011world flight/robotic tests are provided.\n\n## NVIDIA video\u2011AI blueprint\n\n### The Breakthrough\nThe NVIDIA AI Blueprints repo stitches vision\u2011language models, LLMs, and RAG via the Model Context Protocol into a GPU\u2011accelerated pipeline for real\u2011time video search, summarization, and analytics, with ready\u2011to\u2011run micro\u2011service workflows.\n\n### The Caveats\nThe repository lacks formal evaluation or baseline comparisons, leaving performance claims unverified.\n\n## OpenNVR edge video AI\n\n### The Breakthrough\nOpenNVR offers a pluggable video\u2011AI platform that records from any ONVIF/RTSP camera and streams detections via a ROS\u202f2 bridge, allowing developers to swap AI models through a unified contract and run on CPU, Intel graphics, or Qualcomm NPU.\n\n### The Caveats\nNo performance or latency benchmarks are provided, and its generic AI capabilities remain unvalidated.\n\n### Priority\nAsh\u2011Droid demonstrates a practical, on\u2011edge sim\u2011to\u2011real robot arm solution with concrete hardware results, making it the most actionable story for today.\n\n### One action\nExplore pruning large vision\u2011language\u2011action models to fit edge devices and test the MuJoCo\u2011Cosmos data pipeline on your own low\u2011cost arm.\n\n### What to watch\nSeveral papers tackle manipulation via different angles: Ash\u2011Droid shows edge\u2011friendly sim\u2011to\u2011real transfer; Act2See adds explicit articulated memory; UMI\u2011101 focuses on camera\u2011only data collection; L1FT speeds up world\u2011action inference; and Cardea learns when to rely on imagined futures. Watching how these approaches scale, integrate, or combine could shape next\u2011gen robot learning pipelines.",
+  "report": "## DexLoop\n\n### The Breakthrough\nDexLoop is an edge\u2011cloud framework that separates on\u2011robot data collection from centralized model updates, enabling asynchronous learning across 1\u201116 physical robots. It achieves 95.0\u202f% success on 10 benchmark tasks and 93.1\u202f% on 16 diverse manipulation scenarios, cutting post\u2011training turnaround by up to 8\u00d7 and halving operator effort.\n\n### The Caveats\nScalability and generalizability are unproven beyond the Dexmal Mirror platform.\n\n## WISP\n\n### The Breakthrough\nWISP lets a vision\u2011language model synthesize controller weights for a dexterous hand and iteratively refines them from visual and tactile feedback, requiring no gradients, demonstrations, or rewards. It reaches success rates within 2.5\u202fpercentage points of PPO after \u226432 simulated rollouts and succeeds on three of six real\u2011world tasks after only 2\u201113 rollouts (3.3\u201120\u202fmin).\n\n### The Caveats\nOnly compared against PPO; advantages over other few\u2011shot methods are unclear.\n\n## SwiftWAM\n\n### The Breakthrough\nSwiftWAM trains a compact latent world\u2011action model from scratch and runs closed\u2011loop at 15\u201130\u202fHz on a single RTX\u202f4090, achieving 78.7\u202f% average success on RoboTwin\u202f2.0 C2R and 80.7\u202f% on LIBERO, matching a 12.4\u202fB\u2011parameter Fast\u2011WAM baseline.\n\n### The Caveats\nResults are shown only in simulation; hardware or sensor\u2011latency performance is not demonstrated.\n\n## MEO-WM\n\n### The Breakthrough\nMEO\u2011WM extends a V\u2011JEPA world model with Dynamic View Weighting, reducing inference FLOPs by ~6\u00d7 versus a na\u00efve three\u2011view extension while preserving planning accuracy for zero\u2011shot manipulation across multiple camera angles.\n\n### The Caveats\nThe contribution of the Dynamic View Weighting module is not ablated, so its impact is uncertain.\n\n## Eyro.ai Data Index\n\n### The Breakthrough\nEyro.ai provides an audited registry of 32 robotics and physics\u2011AI datasets and a zero\u2011dependency CLI that validates licenses, checks schema, and exports manifests compatible with LeRobot\u202fv3 and NVIDIA PhysicsNeMo, supporting MP4\u202f60\u202ffps video, JSON HOI, MCAP/RLDS, and chunked Zarr\u202fv3 streams.\n\n### The Caveats\nThe CLI has never been empirically validated for correctness or performance.\n\n## Rumio Assets\n\n### The Breakthrough\nRumio Assets uses an \u201cAI physicist\u201d to infer mass, friction, and collision shapes from text, photos, or existing meshes, automatically generating simulation\u2011ready 3\u2011D assets for MuJoCo or PyBullet without manual physics tuning.\n\n### The Caveats\nNo quantitative validation or comparison to existing pipelines is provided.\n\n## LibreYOLO\n\n### The Breakthrough\nLibreYOLO is an MIT\u2011licensed Python library that bundles dozens of YOLO variants, offering a unified CLI and API for training, inference on webcams/RTSP/screens, and export to twelve formats including ONNX and TensorRT, streamlining edge\u2011AI perception for robots.\n\n### The Caveats\nThe repository lacks formal evaluation or baseline performance benchmarks.\n\n### Priority\nDexLoop\u2019s proven real\u2011world success rates and dramatic training\u2011time reductions make it the most actionable advance for any robotics team today.\n\n### One action\nIntegrate DexLoop\u2019s edge\u2011cloud pipeline with your robot fleet to halve post\u2011training turnaround and scale policy updates across multiple machines.",
   "themes": [
+    "cloud-robotics",
     "manipulation",
-    "sim-to-real",
-    "vision-language",
-    "tooling"
+    "simulation",
+    "datasets",
+    "vision"
   ],
-  "source_count": 10,
+  "source_count": 7,
   "section_urls": [
-    "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
-    "https://arxiv.org/abs/2612.27082",
-    "https://github.com/walterjansma/umi-101",
-    "https://arxiv.org/abs/2612.27170",
-    "https://arxiv.org/abs/2612.27229",
-    "https://electrek.co/2026/12/16/tesla-suspends-robotaxi-in-round-rock-tx-after-crash-just-2-weeks-into-service/",
-    "https://arxiv.org/abs/2612.27226",
-    "https://mightycamera.com/pro",
-    "https://github.com/NVIDIA-AI-Blueprints/video-search-and-summarization",
-    "https://github.com/open-nvr/open-nvr"
+    "https://arxiv.org/abs/2612.29272",
+    "https://arxiv.org/abs/2612.29333",
+    "https://arxiv.org/abs/2612.29342",
+    "https://arxiv.org/abs/2612.29441",
+    "https://github.com/samarkandiy/eyro.ai",
+    "https://tryrumio.com/assets",
+    "https://github.com/LibreYOLO/libreyolo"
   ],
   "section_titles": [
-    "Ash drives a real robot arm from an 8\u202fGB Jetson using simulation\u2011learned skills",
-    "Act2See: Vision\u2011Language Guided Articulated Memory for Robot Manipulation",
-    "UMI-101: Camera\u2011only data pipeline for teaching a low\u2011cost SO\u2011101 robot arm",
-    "You Only Denoise Once: L1 Fine-Tuning for One-Step Action Prediction in World Action Models",
-    "Cardea: Adaptive Imagination Gate for Robot Policies",
-    "Tesla suspends Robotaxi service in Round Rock, TX after crash",
-    "MOSAIC: Benchmarking Late-Bound Robotic Manipulation",
-    "Tiny Mighty Pro module packs global\u2011shutter RGB camera, dToF LiDAR and on\u2011board VIO SLAM",
-    "NVIDIA AI Blueprint: GPU\u2011accelerated Video Search, Summarization & Real\u2011time Analytics",
-    "OpenNVR: open-source vision AI platform for any camera with ROS\u202f2 bridge"
+    "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training",
+    "WISP: Learning Dexterous Hand Policies via Weight\u2011Space Programming",
+    "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models for Real-Time Manipulation",
+    "MEO-WM: Efficient Multi-view World Model Boosts Zero-Shot Robotic Planning",
+    "Eyro.ai: Open Robotics & Physics\u2011AI Data Index with zero\u2011dependency eyro\u2011datapipe CLI",
+    "Rumio Assets: AI\u2011generated physics\u2011ready objects for robot simulation",
+    "LibreYOLO: MIT\u2011licensed Python library for training, inference, and export of YOLO\u2011style models"
   ],
-  "generated_at": "2026-12-17T18:49:05.814876+00:00",
+  "generated_at": "2026-12-19T17:48:25.009376+00:00",
   "run_times": {
-    "orchestrator": "2026-12-17T18:49:05.814876+00:00",
-    "hn": "2026-12-17T18:31:12.129179+00:00",
-    "arxiv": "2026-12-17T18:31:51.720485+00:00",
-    "github": "2026-12-17T18:32:48.260688+00:00",
-    "research_desk": "2026-12-17T18:37:04.086087+00:00"
+    "orchestrator": "2026-12-19T17:48:25.009376+00:00",
+    "hn": "2026-12-19T17:43:18.075184+00:00",
+    "arxiv": "2026-12-19T17:44:06.209043+00:00",
+    "github": "2026-12-19T17:45:05.220318+00:00",
+    "research_desk": "2026-12-19T17:47:21.702872+00:00"
   }
 }
