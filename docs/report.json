@@ -1,38 +1,41 @@
 {
   "title": "Morning Robotics Scan",
-  "report": "## DexLoop\n\n### The Breakthrough\nDexLoop is an edge\u2011cloud framework that separates on\u2011robot data collection from centralized model updates, enabling asynchronous learning across 1\u201116 physical robots. It achieves 95.0\u202f% success on 10 benchmark tasks and 93.1\u202f% on 16 diverse manipulation scenarios, cutting post\u2011training turnaround by up to 8\u00d7 and halving operator effort.\n\n### The Caveats\nScalability and generalizability are unproven beyond the Dexmal Mirror platform.\n\n## WISP\n\n### The Breakthrough\nWISP lets a vision\u2011language model synthesize controller weights for a dexterous hand and iteratively refines them from visual and tactile feedback, requiring no gradients, demonstrations, or rewards. It reaches success rates within 2.5\u202fpercentage points of PPO after \u226432 simulated rollouts and succeeds on three of six real\u2011world tasks after only 2\u201113 rollouts (3.3\u201120\u202fmin).\n\n### The Caveats\nOnly compared against PPO; advantages over other few\u2011shot methods are unclear.\n\n## SwiftWAM\n\n### The Breakthrough\nSwiftWAM trains a compact latent world\u2011action model from scratch and runs closed\u2011loop at 15\u201130\u202fHz on a single RTX\u202f4090, achieving 78.7\u202f% average success on RoboTwin\u202f2.0 C2R and 80.7\u202f% on LIBERO, matching a 12.4\u202fB\u2011parameter Fast\u2011WAM baseline.\n\n### The Caveats\nResults are shown only in simulation; hardware or sensor\u2011latency performance is not demonstrated.\n\n## MEO-WM\n\n### The Breakthrough\nMEO\u2011WM extends a V\u2011JEPA world model with Dynamic View Weighting, reducing inference FLOPs by ~6\u00d7 versus a na\u00efve three\u2011view extension while preserving planning accuracy for zero\u2011shot manipulation across multiple camera angles.\n\n### The Caveats\nThe contribution of the Dynamic View Weighting module is not ablated, so its impact is uncertain.\n\n## Eyro.ai Data Index\n\n### The Breakthrough\nEyro.ai provides an audited registry of 32 robotics and physics\u2011AI datasets and a zero\u2011dependency CLI that validates licenses, checks schema, and exports manifests compatible with LeRobot\u202fv3 and NVIDIA PhysicsNeMo, supporting MP4\u202f60\u202ffps video, JSON HOI, MCAP/RLDS, and chunked Zarr\u202fv3 streams.\n\n### The Caveats\nThe CLI has never been empirically validated for correctness or performance.\n\n## Rumio Assets\n\n### The Breakthrough\nRumio Assets uses an \u201cAI physicist\u201d to infer mass, friction, and collision shapes from text, photos, or existing meshes, automatically generating simulation\u2011ready 3\u2011D assets for MuJoCo or PyBullet without manual physics tuning.\n\n### The Caveats\nNo quantitative validation or comparison to existing pipelines is provided.\n\n## LibreYOLO\n\n### The Breakthrough\nLibreYOLO is an MIT\u2011licensed Python library that bundles dozens of YOLO variants, offering a unified CLI and API for training, inference on webcams/RTSP/screens, and export to twelve formats including ONNX and TensorRT, streamlining edge\u2011AI perception for robots.\n\n### The Caveats\nThe repository lacks formal evaluation or baseline performance benchmarks.\n\n### Priority\nDexLoop\u2019s proven real\u2011world success rates and dramatic training\u2011time reductions make it the most actionable advance for any robotics team today.\n\n### One action\nIntegrate DexLoop\u2019s edge\u2011cloud pipeline with your robot fleet to halve post\u2011training turnaround and scale policy updates across multiple machines.",
+  "report": "## WISP: Dexterous Manipulation Policies from Scratch\n\n### The Breakthrough\nWISP lets a vision\u2011language model generate the weights of a small hand controller from scratch, iterating between rollouts and VLM\u2011driven revisions. Using only 2\u201313 real\u2011world rollouts (3.3\u201320\u202fmin each) it learns six dexterous tasks, with three policies succeeding in all 30 evaluations and success rates within 2.5\u202f% of PPO. This dramatically cuts data and time needed for programming complex hand skills.\n\n### The Caveats\nThe study only compares against PPO and lacks benchmarks against other few\u2011shot or data\u2011efficient methods, so its relative advantage is unproven.\n\n## SMASH Humanoid Plays Table Tennis Using Only Onboard Cameras\n\n### The Breakthrough\nSMASH equips a humanoid with a 60\u202fHz stereo head camera and an Nvidia Jetson Orin, localizing the ball in 16.7\u202fms per frame and issuing joint commands every 20\u202fms via a reinforcement\u2011learning whole\u2011body controller. The robot refines its strike plan over 15\u201330 frames using a motion\u2011prior database plus online RL adjustments, all with a camera system costing under $2,500 and no external motion\u2011capture rig.\n\n### The Caveats\nOnly qualitative latency figures are reported; quantitative success rates or comparisons to existing table\u2011tennis robots are missing.\n\n## Metamorphysics GPU Physics Engine\n\n### The Breakthrough\nMetamorphysics merges Bullet\u202f4 with Tiny\u2011Diff\u2011Sim on the GPU, capturing physics, environment, and PPO updates in a single CUDA graph to achieve >10\u00d7 speedups (15\u00d7 vs MuJoCo\u202fWarp, 20.3\u00d7 vs Isaac\u202fLab). Active viewing reduces median translation error from 21.9\u202fmm to 1.08\u202fmm, and a fidelity\u2011morphing curriculum cuts training\u2011loop time by 35.4\u202f% on MicroDuck and 11.1\u202f% on Wuji Hand\u202f2.\n\n### The Caveats\nSpeedup and tracking gains are shown only for single\u2011seed runs and a half\u2011speed replay on one robot arm, providing no evidence of generalization.\n\n## FOCUS: Observability\u2011Based Data Curation\n\n### The Breakthrough\nFOCUS computes conditional mutual information between auxiliary observations and actions to score each demonstration\u2019s observability, discarding low\u2011scoring demos (\u224860\u202f% of data) and raising closed\u2011loop success by an average of 20.5\u202fpercentage points across six manipulation tasks.\n\n### The Caveats\nThe paper evaluates only against training on the full unfiltered dataset, without comparing to existing data\u2011curation or curriculum\u2011learning baselines.\n\n## MEO\u2011WM Multi\u2011view World Model\n\n### The Breakthrough\nMEO\u2011WM extends an action\u2011conditioned V\u2011JEPA with a lightweight predictor that jointly forecasts representations for multiple camera views, using ~6\u00d7 fewer FLOPs than a na\u00efve three\u2011view extension and ~2\u00d7 fewer than the original single\u2011view model, while Dynamic View Weighting improves non\u2011greedy planning without explicit subgoals.\n\n### The Caveats\nGains are compared only to a na\u00efve three\u2011view baseline and the original single\u2011view model, lacking strong or recent multi\u2011view state\u2011of\u2011the\u2011art comparisons.\n\n## PhysicalAI OS for Agentic Robotics\n\n### The Breakthrough\nPhysicalAI provides a WebSocket\u2011based bus that unifies topics, services, and actions across LLM agents (Claude Code, Codex, etc.) and robots (Lamp, Intern, Reachy Mini, Unitree Go2\u2011W), with a Python/JavaScript SDK (v0.1.113rc8) and CLI for discovery and control over Wi\u2011Fi or a virtual lamp simulator.\n\n### The Caveats\nNo formal evaluation or benchmark is offered, leaving its effectiveness for real\u2011world robot control unverified.\n\n## HighwayEnv Autonomous Driving Suite\n\n### The Breakthrough\nHighwayEnv delivers ten configurable Gymnasium environments (highway, intersection, merge, parking, etc.) with multi\u2011agent, continuous\u2011control, and fast variants, integrated with Stable\u2011Baselines3 and including pre\u2011trained DQN, DDPG, Value Iteration, and MCTS agents.\n\n### The Caveats\nThe library provides no benchmark results or realism validation against existing driving simulators.\n\n## Memoria: Git\u2011Native Temporal Knowledge Graph\n\n### The Breakthrough\nMemoria treats a Git repository as a mutable, time\u2011stamped knowledge graph, using Rust\u2011based autonomous pipelines to ingest bookmarks, emails, Slack messages, and browser tabs, while remaining model\u2011agnostic and version\u2011controlled.\n\n### The Caveats\nThe project lacks empirical evaluation, baseline comparison, or hardware integration, so its durability for real\u2011world robotics is unproven.\n\n## Vespin: Slack\u2011Style Workspace for Coding Agents\n\n### The Breakthrough\nVespin introduces a Chief of Staff agent that maintains long\u2011term context, delegates tasks to sandboxed coding agents (Claude Code, Codex, Antigravity), and posts concise updates within a Slack\u2011like threaded UI.\n\n### The Caveats\nWorkflow gains are anecdotal; no user study, performance metrics, or systematic evaluation are provided.\n\n### Priority\nWISP\u2019s VLM\u2011driven weight programming offers the quickest path to real\u2011world dexterous skill acquisition with minimal data, making it the most actionable breakthrough today.\n\n### One action\nExperiment with a VLM to generate initial controller weights for your own dexterous hand and evaluate rollout efficiency.\n\n### What to watch\nWISP, FOCUS, and MEO\u2011WM all target data\u2011efficient manipulation: WISP rewrites controller weights via a VLM, FOCUS prunes low\u2011observability demos, and MEO\u2011WM reduces perception cost through multi\u2011view efficiency. Watching how these approaches converge on fewer rollouts and cheaper perception will indicate the next wave of rapid skill learning for embodied agents.",
   "themes": [
-    "cloud-robotics",
     "manipulation",
     "simulation",
-    "datasets",
-    "vision"
+    "agents",
+    "perception"
   ],
-  "source_count": 7,
+  "source_count": 9,
   "section_urls": [
-    "https://arxiv.org/abs/2612.29272",
     "https://arxiv.org/abs/2612.29333",
-    "https://arxiv.org/abs/2612.29342",
+    "https://spectrum.ieee.org/ping-pong-humanoid-robot",
+    "https://arxiv.org/abs/2612.29337",
+    "https://arxiv.org/abs/2612.29411",
     "https://arxiv.org/abs/2612.29441",
-    "https://github.com/samarkandiy/eyro.ai",
-    "https://tryrumio.com/assets",
-    "https://github.com/LibreYOLO/libreyolo"
+    "https://github.com/autonomous-ai/physical-ai",
+    "https://github.com/Farama-Foundation/HighwayEnv",
+    "https://news.ycombinator.com/item?id=50976393",
+    "https://vespin.dev/"
   ],
   "section_titles": [
-    "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training",
-    "WISP: Learning Dexterous Hand Policies via Weight\u2011Space Programming",
-    "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models for Real-Time Manipulation",
-    "MEO-WM: Efficient Multi-view World Model Boosts Zero-Shot Robotic Planning",
-    "Eyro.ai: Open Robotics & Physics\u2011AI Data Index with zero\u2011dependency eyro\u2011datapipe CLI",
-    "Rumio Assets: AI\u2011generated physics\u2011ready objects for robot simulation",
-    "LibreYOLO: MIT\u2011licensed Python library for training, inference, and export of YOLO\u2011style models"
+    "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+    "SMASH Humanoid Plays Table Tennis Using Only Onboard Cameras",
+    "Metamorphysics: GPU Physics Engine for Real\u2011to\u2011Sim\u2011to\u2011Real Robotics",
+    "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
+    "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning",
+    "PhysicalAI: open-source OS to give AI agents bodies and robots minds",
+    "HighwayEnv: Python gymnasium suite for autonomous driving decision\u2011making",
+    "Memoria: Open\u2011source Git\u2011native temporal knowledge graph for personal agents",
+    "Vespin: Slack\u2011style workspace for coordinating multiple coding agents"
   ],
-  "generated_at": "2026-12-19T17:48:25.009376+00:00",
+  "generated_at": "2026-12-20T17:59:04.042232+00:00",
   "run_times": {
-    "orchestrator": "2026-12-19T17:48:25.009376+00:00",
-    "hn": "2026-12-19T17:43:18.075184+00:00",
-    "arxiv": "2026-12-19T17:44:06.209043+00:00",
-    "github": "2026-12-19T17:45:05.220318+00:00",
-    "research_desk": "2026-12-19T17:47:21.702872+00:00"
+    "orchestrator": "2026-12-20T17:59:04.042232+00:00",
+    "hn": "2026-12-20T17:51:22.668077+00:00",
+    "arxiv": "2026-12-20T17:52:06.146385+00:00",
+    "github": "2026-12-20T17:53:06.287043+00:00",
+    "research_desk": "2026-12-20T17:56:26.270189+00:00"
   }
 }
