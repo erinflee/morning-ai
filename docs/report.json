@@ -1,41 +1,41 @@
 {
   "title": "Morning Robotics Scan",
-  "report": "## Keep-In-Touch (KIT)\n\n### The Breakthrough\nKIT encodes task\u2011critical contact timing and locations from a generated human video, feeding them into a differentiable world model that synchronises 3D reconstruction, retargeting to a dexterous humanoid, and policy training. The approach attains >99% hand\u2011frame contact fidelity and 83.8\u201192.5% task success while requiring only 2.7 GPU\u2011hours per policy, far outperforming PPO and matching OmniRetarget with much better grasp fidelity.\n\n### The Caveats\nThe study evaluates only three tasks with a single generated video per task, leaving the generality of its contact\u2011preserving advantage across broader task families unproven.\n\n## Air Hockey Robot\n\n### The Breakthrough\nA custom air\u2011hockey robot tightly integrates rapid puck detection with low\u2011latency actuation, allowing it to strike the puck accurately at high speeds and claim unbeatable performance in the demonstration video.\n\n### The Caveats\nThe unbeatable claim rests on a single demo video with no quantitative success rates, systematic benchmark, or baseline comparison.\n\n## Home Robot Manipulation Lab\n\n### The Breakthrough\nA tabletop rig trains a diffusion\u2011based pick\u2011and\u2011place policy that succeeds in 4 out of 5 real\u2011world trials and transfers from simulation to a physical GELLO arm after only three real rollouts, illustrating a minimal\u2011data sim\u2011to\u2011real pipeline.\n\n### The Caveats\nThe work provides no baseline or prior\u2011method comparison, so it is unclear whether the diffusion policy truly outperforms existing approaches.\n\n## PipeKV\n\n### The Breakthrough\nPipeKV overlaps observation encoding with multi\u2011step action generation via a progressive key\u2011value cache, cutting inference latency by roughly 27% while maintaining high success rates on simulation benchmarks and showing real\u2011robot closed\u2011loop manipulation with dynamic targets.\n\n### The Caveats\nThe paper does not compare PipeKV against existing latency\u2011reduction baselines, making the significance of the reported improvement unclear.\n\n## Speak, Plan, Switch (SHINE)\n\n### The Breakthrough\nSHINE combines wording, planning, verification, and recovery agents through a shared scene memory, boosting Instruction Success Rate on LIBERO\u2011Goal\u2011Switch by 63.83% absolute and Interaction Success Rate on Audio\u2011Switch by 41.19% absolute over baselines.\n\n### The Caveats\nThe reported gains are demonstrated only in simulation on the Talk2Switch benchmark, with no real\u2011robot or physical\u2011world experiments.\n\n## Ordered Action Transport (AT\u2011RoPE)\n\n### The Breakthrough\nAT\u2011RoPE introduces motion\u2011aware rotary positional encoding that treats each action as an orthogonal operator, improving success rates on LIBERO, RoboTwin\u202f2.0 and zero\u2011shot robustness on LIBERO\u2011Pro/Plus across four VLA/WAM backbones.\n\n### The Caveats\nThe improvements are shown only in simulation benchmarks, with no real\u2011robot hardware evaluation.\n\n## PlotJuggler4\n\n### The Breakthrough\nPlotJuggler4 adds multimodal support (images, video, 3D scenes) to the original visualizer, includes a live\u2011streaming pipeline and an AI\u2011driven MCP server, and runs cross\u2011platform and in the browser via WebAssembly.\n\n### The Caveats\nThe announcement provides no systematic evaluation or baseline comparison, leaving real\u2011world reliability unclear.\n\n## Quanser Academic Resources\n\n### The Breakthrough\nThe repository aggregates code, documentation, and step\u2011by\u2011step guides for over a dozen Quanser devices, offering ready\u2011to\u2011run examples that streamline Python or MATLAB/Simulink integration on Windows PCs and Raspberry\u202fPi.\n\n### The Caveats\nThe repository provides no validation that its code and guides actually run on the advertised Quanser devices.\n\n## QuietFrame\n\n### The Breakthrough\nQuietFrame is an open\u2011source $35 AI glasses system that issues spoken navigation cues only when confidence exceeds 0.70, otherwise saying \u201cUncertain,\u201d and includes a local\u2011first lifelog app for event recall.\n\n### The Caveats\nThe project reports no quantitative benchmark or comparison to existing assistive navigation devices, so its claimed safety and usefulness remain unverified.\n\n### Priority\nKeep-In-Touch (KIT) showcases a complete pipeline\u2014from video\u2011generated contact cues to real\u2011world humanoid manipulation\u2014with strong quantitative results, making it the most actionable hardware advance today.\n\n### One action\nWatch the KIT video and consider adapting its contact\u2011preserving pipeline for your own manipulation platform.\n\n### What to watch\nSeveral stories (KIT, Air Hockey Robot, Home Robot Manipulation Lab, PipeKV) illustrate a trend toward real\u2011world manipulation with minimal data or latency overhead: KIT leverages generated human contact cues, the air\u2011hockey system pushes high\u2011speed vision\u2011control, the home\u2011lab demonstrates diffusion policies with just three rollouts, and PipeKV focuses on inference speed. Together they signal growing feasibility of fast, data\u2011efficient robot learning.",
+  "report": "## FastWhirl: Accelerating In-Hand Manipulation\n\n### The Breakthrough\nFastWhirl introduces a differentiable hand\u2011object dynamics model with gradient clipping that lets model\u2011free RL train in minutes; on an RTX\u202f5090 it reaches 90% goal success in 28.7\u202fminutes for a single object and 3.09\u202fhours for a multi\u2011object curriculum, and it transfers zero\u2011shot from simulation to a real hand.\n\n### The Caveats\nThe paper provides no baseline comparison to existing model\u2011free RL methods, leaving the claimed speed advantage unverified.\n\n## TacSpace: Visual\u2011Tactile Language\u2011Conditioned Policy\n\n### The Breakthrough\nTacSpace fuses RGB\u2011D and three\u2011axis tactile clouds anchored to the robot base, using language\u2011conditioned queries to feed a flow\u2011matching action generator; a single multi\u2011task policy achieves 77.8% mean success on six real\u2011world contact\u2011rich tasks, a 13.4\u2011point gain over the strongest baseline.\n\n### The Caveats\nThe reported improvement lacks named baseline comparisons, so its relative performance is unclear.\n\n## Belief in Hand: Purely Tactile Reorientation\n\n### The Breakthrough\nThe system jointly learns a particle\u2011filter estimator and RL policy that operates on full belief; trained in simulation it attains 92% success and transfers zero\u2011shot to a real torque\u2011controlled hand with 76\u201195% success on challenging objects, using only joint positions and torques.\n\n### The Caveats\nNo comparison to existing tactile or vision\u2011based reorientation methods is provided.\n\n## PrintTac: Low\u2011Cost Reproducible Tactile Fingertips\n\n### The Breakthrough\nPrintTac delivers a 6\u2011DoF magnetic tactile sensor built in under $35 in five minutes, with a 3\u2011D\u2011printed flexure and onboard smartphone syncing tactile, visual, and ARKit pose data, enabling policies that outperform vision\u2011only baselines on insertion, grasping, and surface\u2011interaction tasks.\n\n### The Caveats\nThe work never benchmarks PrintTac against established tactile sensors, so its superiority is unproven.\n\n## Gazebo Sim: New High\u2011Fidelity Simulator\n\n### The Breakthrough\nGazebo Sim integrates multiple high\u2011performance physics engines via the Gazebo Physics library and OGRE\u202fv2 rendering, offering a modular plugin architecture with extensive sensor suites (LiDAR, cameras, IMU, GPS) for realistic prototyping before hardware deployment.\n\n### The Caveats\nNo performance or realism benchmarks are supplied, leaving the high\u2011fidelity claim unchecked.\n\n## kornia-rs: Rust 3D Vision Library\n\n### The Breakthrough\nkornia\u2011rs provides a unified CPU/GPU `Image` type that dispatches kernels automatically, zero\u2011copy DLPack/TensorRT interoperability, and Python bindings via PyO3, targeting real\u2011time robotics perception pipelines.\n\n### The Caveats\nSpeed and scalability claims are unsupported by benchmarks or comparisons.\n\n## ai-path: Open\u2011Source UAV Autonomy Curriculum\n\n### The Breakthrough\nThe repository stitches together a full UAV autonomy pipeline\u2014from linear\u2011algebra and Lie groups through C++ implementations of vision, SLAM, EKF/UKF, VIO, factor\u2011graph SLAM, LQR/MPC, to SE(3) dynamics and PX4 integration\u2014without relying on high\u2011level libraries.\n\n### The Caveats\nNo hardware tests, benchmarks, or user\u2011study validation are provided, so its practical impact is uncertain.\n\n## China aims to set 100 humanoid robot standards by 2028\n\n### The Breakthrough\nChina\u2019s Ministry of Industry and Information Technology announced a coordinated plan to draft at least 100 key standards covering design, safety, testing, and performance for humanoid robots by 2028, creating a centralized regulatory framework.\n\n### The Caveats\nThe roadmap is a press release lacking concrete implementation details, timelines, or evidence of feasibility.\n\n## Europe, AI and the race to smart industrial robots (video)\n\n### The Breakthrough\nThe video surveys Europe\u2019s strategic push for AI\u2011enabled industrial robots, highlighting trends like collaborative cobots and AI\u2011driven perception for manufacturing.\n\n### The Caveats\nStrategic claims are presented without data or independent verification.\n\n### Priority\nFastWhirl offers the fastest, verified pathway from simulation to real\u2011hand manipulation, making it the most actionable breakthrough for today\u2019s robotics work.\n\n### One action\nClone the FastWhirl repository and run its 30\u2011minute training pipeline on your own hand\u2011robot platform to benchmark rapid policy learning.\n\n### What to watch\nFastWhirl, TacSpace, Belief in Hand, and PrintTac all push tactile\u2011rich manipulation forward; FastWhirl emphasizes fast, differentiable simulation, TacSpace adds language\u2011conditioned visual\u2011tactile fusion, Belief in Hand demonstrates pure\u2011tactile inference without vision, and PrintTac lowers hardware barriers. Watching how these approaches converge on reliable sim\u2011to\u2011real transfer will be key.",
   "themes": [
     "manipulation",
+    "tactile",
     "simulation",
-    "tooling",
-    "hardware"
+    "learning"
   ],
   "source_count": 9,
   "section_urls": [
-    "https://arxiv.org/abs/2612.37691",
-    "https://www.youtube.com/watch?v=AIaGzigoxgw",
-    "https://iyerarnav.bearblog.dev/home-robot-manipulation-lab/",
-    "https://arxiv.org/abs/2612.37657",
-    "https://arxiv.org/abs/2612.37610",
-    "https://arxiv.org/abs/2612.37738",
-    "https://github.com/PlotJuggler/PlotJuggler",
-    "https://github.com/quanser/Quanser_Academic_Resources",
-    "https://github.com/DresdenGman/QuietFrame"
+    "https://arxiv.org/abs/2612.39492",
+    "https://arxiv.org/abs/2612.39639",
+    "https://arxiv.org/abs/2612.39744",
+    "https://arxiv.org/abs/2612.39576",
+    "https://github.com/gazebosim/gz-sim",
+    "https://github.com/kornia/kornia-rs",
+    "https://github.com/emrealtindag/ai-path",
+    "https://www.digitimes.com/news/a20261218VL222/robot-2028-miit-2026-it.html",
+    "https://www.youtube.com/watch?v=4C9pn5lqY30"
   ],
   "section_titles": [
-    "Keep-In-Touch (KIT): Preserving Contact in Humanoid Loco-Manipulation via Generated Human Video",
-    "Show HN: I Made an Air Hockey Robot (video)",
-    "Home Robot Manipulation Lab: tabletop diffusion policy demo with 4/5 success",
-    "PipeKV reduces inference latency for flow-matching robot policies",
-    "Speak, Plan, Switch: Benchmark and Interactive Agent Harness for Evolving User Intent",
-    "Ordered Action Transport for Generative Robot Policies",
-    "PlotJuggler4: multi-modal robotic data visualization tool",
-    "Quanser Academic Resources: libraries, tutorials, and labs for Quanser robotics platforms",
-    "QuietFrame: open-source sub-$35 AI glasses that stay silent unless confident"
+    "FastWhirl: Accelerating and Stabilizing Policy Learning for In-Hand Manipulation",
+    "TacSpace: Kinematic Hand-Cloud Querying with Spatial Tactile\u2011Geometric Fusion",
+    "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+    "PrintTac: Reproducible Tactile Fingertips for Scalable Robot Learning",
+    "Gazebo Sim: the latest open\u2011source high\u2011fidelity robotics simulator",
+    "kornia-rs: low\u2011level 3D computer vision library in Rust",
+    "ai-path: Open\u2011source first\u2011principles curriculum for UAV autonomy",
+    "China aims to set 100 humanoid robot standards by 2028",
+    "Europe, AI and the race to smart industrial robots (video)"
   ],
-  "generated_at": "2026-12-23T19:47:06.636657+00:00",
+  "generated_at": "2026-12-24T19:42:43.439263+00:00",
   "run_times": {
-    "orchestrator": "2026-12-23T19:47:06.636657+00:00",
-    "hn": "2026-12-23T19:38:51.807292+00:00",
-    "arxiv": "2026-12-23T19:39:33.968639+00:00",
-    "github": "2026-12-23T19:40:32.907104+00:00",
-    "research_desk": "2026-12-23T19:43:21.765335+00:00"
+    "orchestrator": "2026-12-24T19:42:43.439263+00:00",
+    "hn": "2026-12-24T19:36:17.685413+00:00",
+    "arxiv": "2026-12-24T19:36:58.147682+00:00",
+    "github": "2026-12-24T19:37:51.253941+00:00",
+    "research_desk": "2026-12-24T19:41:33.236975+00:00"
   }
 }
