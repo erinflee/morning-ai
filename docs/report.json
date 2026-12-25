@@ -1,41 +1,40 @@
 {
   "title": "Morning Robotics Scan",
-  "report": "## FastWhirl: Accelerating In-Hand Manipulation\n\n### The Breakthrough\nFastWhirl introduces a differentiable hand\u2011object dynamics model with gradient clipping that lets model\u2011free RL train in minutes; on an RTX\u202f5090 it reaches 90% goal success in 28.7\u202fminutes for a single object and 3.09\u202fhours for a multi\u2011object curriculum, and it transfers zero\u2011shot from simulation to a real hand.\n\n### The Caveats\nThe paper provides no baseline comparison to existing model\u2011free RL methods, leaving the claimed speed advantage unverified.\n\n## TacSpace: Visual\u2011Tactile Language\u2011Conditioned Policy\n\n### The Breakthrough\nTacSpace fuses RGB\u2011D and three\u2011axis tactile clouds anchored to the robot base, using language\u2011conditioned queries to feed a flow\u2011matching action generator; a single multi\u2011task policy achieves 77.8% mean success on six real\u2011world contact\u2011rich tasks, a 13.4\u2011point gain over the strongest baseline.\n\n### The Caveats\nThe reported improvement lacks named baseline comparisons, so its relative performance is unclear.\n\n## Belief in Hand: Purely Tactile Reorientation\n\n### The Breakthrough\nThe system jointly learns a particle\u2011filter estimator and RL policy that operates on full belief; trained in simulation it attains 92% success and transfers zero\u2011shot to a real torque\u2011controlled hand with 76\u201195% success on challenging objects, using only joint positions and torques.\n\n### The Caveats\nNo comparison to existing tactile or vision\u2011based reorientation methods is provided.\n\n## PrintTac: Low\u2011Cost Reproducible Tactile Fingertips\n\n### The Breakthrough\nPrintTac delivers a 6\u2011DoF magnetic tactile sensor built in under $35 in five minutes, with a 3\u2011D\u2011printed flexure and onboard smartphone syncing tactile, visual, and ARKit pose data, enabling policies that outperform vision\u2011only baselines on insertion, grasping, and surface\u2011interaction tasks.\n\n### The Caveats\nThe work never benchmarks PrintTac against established tactile sensors, so its superiority is unproven.\n\n## Gazebo Sim: New High\u2011Fidelity Simulator\n\n### The Breakthrough\nGazebo Sim integrates multiple high\u2011performance physics engines via the Gazebo Physics library and OGRE\u202fv2 rendering, offering a modular plugin architecture with extensive sensor suites (LiDAR, cameras, IMU, GPS) for realistic prototyping before hardware deployment.\n\n### The Caveats\nNo performance or realism benchmarks are supplied, leaving the high\u2011fidelity claim unchecked.\n\n## kornia-rs: Rust 3D Vision Library\n\n### The Breakthrough\nkornia\u2011rs provides a unified CPU/GPU `Image` type that dispatches kernels automatically, zero\u2011copy DLPack/TensorRT interoperability, and Python bindings via PyO3, targeting real\u2011time robotics perception pipelines.\n\n### The Caveats\nSpeed and scalability claims are unsupported by benchmarks or comparisons.\n\n## ai-path: Open\u2011Source UAV Autonomy Curriculum\n\n### The Breakthrough\nThe repository stitches together a full UAV autonomy pipeline\u2014from linear\u2011algebra and Lie groups through C++ implementations of vision, SLAM, EKF/UKF, VIO, factor\u2011graph SLAM, LQR/MPC, to SE(3) dynamics and PX4 integration\u2014without relying on high\u2011level libraries.\n\n### The Caveats\nNo hardware tests, benchmarks, or user\u2011study validation are provided, so its practical impact is uncertain.\n\n## China aims to set 100 humanoid robot standards by 2028\n\n### The Breakthrough\nChina\u2019s Ministry of Industry and Information Technology announced a coordinated plan to draft at least 100 key standards covering design, safety, testing, and performance for humanoid robots by 2028, creating a centralized regulatory framework.\n\n### The Caveats\nThe roadmap is a press release lacking concrete implementation details, timelines, or evidence of feasibility.\n\n## Europe, AI and the race to smart industrial robots (video)\n\n### The Breakthrough\nThe video surveys Europe\u2019s strategic push for AI\u2011enabled industrial robots, highlighting trends like collaborative cobots and AI\u2011driven perception for manufacturing.\n\n### The Caveats\nStrategic claims are presented without data or independent verification.\n\n### Priority\nFastWhirl offers the fastest, verified pathway from simulation to real\u2011hand manipulation, making it the most actionable breakthrough for today\u2019s robotics work.\n\n### One action\nClone the FastWhirl repository and run its 30\u2011minute training pipeline on your own hand\u2011robot platform to benchmark rapid policy learning.\n\n### What to watch\nFastWhirl, TacSpace, Belief in Hand, and PrintTac all push tactile\u2011rich manipulation forward; FastWhirl emphasizes fast, differentiable simulation, TacSpace adds language\u2011conditioned visual\u2011tactile fusion, Belief in Hand demonstrates pure\u2011tactile inference without vision, and PrintTac lowers hardware barriers. Watching how these approaches converge on reliable sim\u2011to\u2011real transfer will be key.",
+  "report": "## ProDigi: Agentic Dexterous Manipulation\n\n### The Breakthrough\nProDigi uses a large language model to write and validate perception, calibration, and motion code for a 57\u2011joint bimanual robot, then plans each second of motion from visual and proprioceptive inputs. It solves 110 of 120 simulation tasks (91.7% success) and achieves zero\u2011shot success on 12 of 15 real\u2011world trials across five tasks, showing LLM\u2011driven agents can handle full\u2011hand dexterity.\n\n### The Caveats\nThe real\u2011world validation is limited to a single robot, five tasks and 15 trials, with no evidence of broader applicability.\n\n## RUA\u2011R1: Scaling RL Across Simulators\n\n### The Breakthrough\nRUA\u2011R1 pairs a 27\u2011billion\u2011parameter vision\u2011language model (Qwen\u20113.8) with a novel training stack (RUA\u2011Harness, RUA\u2011Infra, DAGPO) to learn across 13,890 scenarios from seven simulators, five physics engines and ten robot bodies. The system attains up to 89\u202f% success on LIBERO benchmarks and shows zero\u2011shot transfer to four real\u2011world single\u2011 and dual\u2011arm robots, surpassing prior language\u2011model baselines.\n\n### The Caveats\nZero\u2011shot tests cover only four platforms with undefined task variety, leaving real\u2011world robustness unproven.\n\n## WAM Outperforms VLA in Benchmarks\n\n### The Breakthrough\nUsing identical Qwen3\u2011VL\u20118B and Wan2.2\u2011TI2V\u20115B backbones with a shared 638\u202fM\u2011parameter flow\u2011matching action expert, the study trains video\u2011supervised world\u2011action\u2011models (W\u2011WAM) that raise success by 10.65\u201316.00 points over a vision\u2011language\u2011action (Q\u2011VLA) baseline, reaching 78\u202f% vs 72\u202f% on real\u2011world tasks and winning 62 of 114 benchmark tasks.\n\n### The Caveats\nThe advantage is demonstrated only against a single VLA baseline, so it is unclear how it compares to stronger vision\u2011language models.\n\n## Motion World Models for Language\u2011Conditioned Control\n\n### The Breakthrough\nMWMs repurpose a pretrained image\u2011text\u2011to\u2011video diffusion model to jointly predict RGB frames, dense pixel motion, and relative depth from language instructions, then a single\u2011pass transformer (Action Expert) maps these predictions to robot action chunks, enabling efficient language\u2011conditioned control.\n\n### The Caveats\nImprovements are reported solely on unspecified simulated benchmarks with no real\u2011robot hardware validation.\n\n## Wheeled Humanoids Replace Legs\n\n### The Breakthrough\nCompanies like Walden Robotics and Apptronik pair full humanoid torsos and manipulators with powered\u2011wheel bases, removing continuous balance control and cutting stationary energy use, while promising higher payloads and easier safety certification.\n\n### The Caveats\nThe claim of superiority over legged designs lacks real\u2011world tests, safety data, or quantitative comparisons.\n\n## OpenStreetDrive Browser Driving Simulator\n\n### The Breakthrough\nOpenStreetDrive offers a web\u2011based 3D driving simulator built on OpenStreetMap, featuring 60 challenges, a three\u2011step simulation loop (650\u202fms per step) that evaluates candidate maneuvers for collisions and rule violations, and an \u201cAI eyes\u201d visualization for side\u2011by\u2011side agent comparison.\n\n### The Caveats\nThe platform has never been benchmarked against established simulators such as CARLA, so its comparative value is unverified.\n\n## Dyno: Rust\u2011Based Safe Robot Language\n\n### The Breakthrough\nDyno introduces a Rust\u2011based language with range\u2011bounded unit types and declarative safety rules that are statically verified, preventing illegal commands at compile time; it compiles to C and includes a test framework for sensor\u2011motor simulation without hardware.\n\n### The Caveats\nSafety guarantees are demonstrated only on synthetic programs in simulation, with no real\u2011robot deployments or comparison to existing DSLs.\n\n## AI\u2011Driven Revamp of RBOT Board\n\n### The Breakthrough\nAI coding agents (e.g., Claude Code) automate ESP\u2011IDF/FreeRTOS firmware generation, produce multi\u2011language client libraries, and drive a $95 OpenOSC scope to decode I\u00b2C, while swapping the ESP32 hub for a Linux\u2011based Luckfox Pico Ultra with an on\u2011board NPU for on\u2011device vision, shrinking development time from months to weekends.\n\n### The Caveats\nThe workflow is described but never demonstrated on actual hardware, leaving feasibility unverified.\n\n### Priority\nProDigi is the most impactful story today because it delivers the first LLM\u2011generated, zero\u2011shot dexterous manipulation results on real hardware, signaling a concrete shift toward language\u2011model\u2011driven robot control.\n\n### One action\nVisit the ProDigi repository, clone the code, and run its LLM\u2011generated perception pipeline on your own manipulator to assess integration effort.\n\n### What to watch\nProDigi, RUA\u2011R1, WAM Beats VLA, and Motion World Models all illustrate a rapid convergence of large\u2011scale models and robot learning\u2014ranging from LLM\u2011driven code generation to video\u2011diffusion\u2011based world modeling and massive multi\u2011sim reinforcement learning. Watch how each approach scales from simulation to real robots and whether video\u2011supervised or language\u2011conditioned methods become the dominant paradigm for general\u2011purpose manipulation.",
   "themes": [
     "manipulation",
-    "tactile",
-    "simulation",
-    "learning"
+    "large language models",
+    "sim-to-real",
+    "robotic benchmarking",
+    "safety"
   ],
-  "source_count": 9,
+  "source_count": 8,
   "section_urls": [
-    "https://arxiv.org/abs/2612.39492",
-    "https://arxiv.org/abs/2612.39639",
-    "https://arxiv.org/abs/2612.39744",
-    "https://arxiv.org/abs/2612.39576",
-    "https://github.com/gazebosim/gz-sim",
-    "https://github.com/kornia/kornia-rs",
-    "https://github.com/emrealtindag/ai-path",
-    "https://www.digitimes.com/news/a20261218VL222/robot-2028-miit-2026-it.html",
-    "https://www.youtube.com/watch?v=4C9pn5lqY30"
+    "https://arxiv.org/abs/2612.41434",
+    "https://arxiv.org/abs/2612.41437",
+    "https://arxiv.org/abs/2612.41454",
+    "https://arxiv.org/abs/2612.41448",
+    "https://spectrum.ieee.org/wheeled-humanoid-robot",
+    "https://github.com/BrendanH18/OpenStreetDrive",
+    "https://github.com/dyno-lang/dyno",
+    "https://blog.herlein.com/post/rbot-robotics-board-with-ai-agents/"
   ],
   "section_titles": [
-    "FastWhirl: Accelerating and Stabilizing Policy Learning for In-Hand Manipulation",
-    "TacSpace: Kinematic Hand-Cloud Querying with Spatial Tactile\u2011Geometric Fusion",
-    "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
-    "PrintTac: Reproducible Tactile Fingertips for Scalable Robot Learning",
-    "Gazebo Sim: the latest open\u2011source high\u2011fidelity robotics simulator",
-    "kornia-rs: low\u2011level 3D computer vision library in Rust",
-    "ai-path: Open\u2011source first\u2011principles curriculum for UAV autonomy",
-    "China aims to set 100 humanoid robot standards by 2028",
-    "Europe, AI and the race to smart industrial robots (video)"
+    "ProDigi: Agentic Policies for Generalized Dexterous Manipulation",
+    "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+    "WAM Beats VLA on Most Tasks in Controlled Comparison",
+    "Motion World Models (MWMs): language\u2011conditioned robot control via video diffusion",
+    "Humanoid Robots Take a Step Back from Legs",
+    "OpenStreetDrive: 3D browser\u2011based Canadian driving simulator & benchmark",
+    "Dyno: a Rust-based programming language that statically enforces robot safety constraints",
+    "Reimagining the 2019 RBOT Robotics Board with AI Coding Agents"
   ],
-  "generated_at": "2026-12-24T19:42:43.439263+00:00",
+  "generated_at": "2026-12-25T19:29:40.294186+00:00",
   "run_times": {
-    "orchestrator": "2026-12-24T19:42:43.439263+00:00",
-    "hn": "2026-12-24T19:36:17.685413+00:00",
-    "arxiv": "2026-12-24T19:36:58.147682+00:00",
-    "github": "2026-12-24T19:37:51.253941+00:00",
-    "research_desk": "2026-12-24T19:41:33.236975+00:00"
+    "orchestrator": "2026-12-25T19:29:40.294186+00:00",
+    "hn": "2026-12-25T19:23:06.452824+00:00",
+    "arxiv": "2026-12-25T19:23:44.748927+00:00",
+    "github": "2026-12-25T19:24:41.536312+00:00",
+    "research_desk": "2026-12-25T19:27:45.780453+00:00"
   }
 }
