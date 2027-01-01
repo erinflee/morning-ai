@@ -1,42 +1,40 @@
 {
   "title": "Morning Robotics Scan",
-  "report": "## Asymmetric Kinematics Unlocks Linear Speed Scaling\n\n### The Breakthrough\nThe paper introduces a physics\u2011based control framework that breaks conventional gait symmetry, deriving asymmetric timing that scales approximately linearly with leg number. An 8\u2011legged robot runs more than twice as fast as a 4\u2011legged counterpart and retains speed on flat ground, granular media, vegetation, and insulation, outperforming both RL\u2011trained and symmetric controllers.\n\n### The Caveats\nThe near\u2011linear speed scaling claim is unproven beyond the eight\u2011leg robot tested.\n\n## AnthroVLA: Human\u2011Like Whole\u2011Body Intelligence\n\n### The Breakthrough\nAnthroVLA separates high\u2011level wrist/ankle pose prediction (pre\u2011trained on ~50k\u202fh of egocentric video) from full\u2011body motion generation (trained on >4k\u202fh of human motion) and uses anchored real\u2011time chunking to eliminate pauses, achieving smoother trajectories and 82.5% task success on four challenges with a Unitree G1 robot.\n\n### The Caveats\nEvaluation is limited to a single robot and four tasks.\n\n## QMimic: Fast Humanoid Motion Tracking via Off\u2011Policy RL\n\n### The Breakthrough\nBy scaling the HE\u2011FastSAC off\u2011policy algorithm and a simplified motion sampler, QMimic learns to track all 129,514 motions of the BONES\u2011SEED dataset in just 10\u202fminutes on an RTX\u202f5090, matching the accuracy of the world\u2011model\u2011based MimicNow approach without using simulator gradients.\n\n### The Caveats\nResults are reported only in simulation; no real\u2011world robot tests are provided.\n\n## GraphSim: GNN\u2011Based Rigid\u2011Body Physics Library\n\n### The Breakthrough\nGraphSim offers a unified encode\u2011process\u2011decode pipeline with interchangeable graph\u2011building and decoding modules, batched simulation, a Kubric\u2011based dataset generator, and integration with MPC and particle\u2011filter agents for tasks like peg\u2011insertion.\n\n### The Caveats\nThe work provides no quantitative comparison to classical physics engines or prior GNN simulators.\n\n## Fly2Twin: Drone\u2011Created Photorealistic 3D Digital Twin\n\n### The Breakthrough\nFly2Twin performs incremental onboard point\u2011cloud reconstruction using 40\u2011frame windows, refines the scene offline with bundle adjustment and 3D Gaussian Splatting, and supplies an end\u2011to\u2011end depth\u2011to\u2011acceleration policy that runs on Jetson\u202fOrin and integrates with ROS\u202fNoetic.\n\n### The Caveats\nNo quantitative benchmarks against existing reconstruction pipelines or policy baselines are presented.\n\n## open\u2011pi: Open\u2011Source Rebuild of PI Robot with Qwen\u201113\u201114B\n\n### The Breakthrough\nThe system couples a text\u2011only Qwen\u201113\u201114B model with a SigLIP\u20112 vision encoder and flow\u2011matching expert, achieving 42.4% vs 37.2% on a V\u2011JEPA test and raising task success to 76.4% after four practice rounds in the SimplerEnv simulator.\n\n### The Caveats\nGains are demonstrated only in a single\u2011run simulation; no hardware experiments are reported.\n\n## VisionPilot: BeamNG.tech Autonomous Driving Stack\n\n### The Breakthrough\nFine\u2011tuned UFLDv2 lane detection reduces lane error 2\u20113\u00d7 compared to stock CULane weights, and the refined lane points feed a MPC controller that steers a vehicle in BeamNG.tech, with added YOLO object detection and radar\u2011based AEB.\n\n### The Caveats\nImprovements are shown only via qualitative demos without formal quantitative metrics.\n\n## Robot Reinforcement\u2011Learning Design Guide\n\n### The Breakthrough\nThe guide structures robot RL projects into four layers\u2014data/MDP, reward, algorithm, library\u2014and supplies heuristics and default settings for Isaac Lab, rsl_rl, and SB3 to prevent common bugs.\n\n### The Caveats\nIt lacks empirical validation, benchmarks, or real\u2011world tests.\n\n## Performance Prompts: AI\u2011Driven Software Performance Engineering\n\n### The Breakthrough\nA structured LLM prompt chain extracts recent CPU profiles, generates a ranked table of ten concrete optimizations with expected speed\u2011up, runs canary tests, and opens pull requests, automating the entire performance\u2011bug lifecycle.\n\n### The Caveats\nThe claim rests on anecdotal use with no formal evaluation or baseline comparison.\n\n### Priority\nThe asymmetric\u2011gait breakthrough offers concrete hardware results and a scalable design principle for legged robots, making it the most actionable story for today.\n\n### One action\nRead the Asymmetric Kinematics paper and consider experimenting with asymmetric timing on your own multi\u2011legged platform.",
+  "report": "## TANDEM: MLLM-Guided Tactile Manipulation\n\n### The Breakthrough\nTANDEM combines a multimodal large language model with tactile feedback to guide a manipulation policy on real\u2011world tasks lacking demonstrations. The system aligns MLLM\u2011generated end\u2011effector goals with a goal\u2011conditioned skill and uses online tactile signals to adapt actions. It reaches 58% success out\u2011of\u2011distribution versus 32% for direct MLLM control and 80% in\u2011distribution, showing substantial gains.\n\n### The Caveats\nEvaluated on only five tactile tasks with a single robot platform, so broader applicability is untested.\n\n## RoboITT: Post-Training Failure Takeovers\n\n### The Breakthrough\nRoboITT replays failed trials, inserting proactive and reactive takeovers that mask erroneous actions and retrain the vision\u2011language\u2011action policy together with demonstrations. Two rounds of this replay raise success from 70.68% to 83.28% (clean) and from 43.74% to 57.14% (random) in simulation, and from 14% to 84% on five physical tasks.\n\n### The Caveats\nGains are reported only against the original frozen policy, lacking comparison to existing failure\u2011recovery baselines.\n\n## CarryMPC: Cooperative Humanoid Payload Transport\n\n### The Breakthrough\nCarryMPC embeds control barrier functions into a centralized nonlinear MPC that plans coordinated whole\u2011body motions for two Unitree G1 humanoids carrying a payload, while RL\u2011based whole\u2011body controllers execute the commands. The approach achieves \u22642.5\u202fcm payload tracking error and a 75% success rate across 20 random obstacle layouts, a ten\u2011fold improvement over a one\u2011step CBF\u2011QP baseline.\n\n### The Caveats\nPerformance is compared only to a simple one\u2011step CBF\u2011QP baseline, with no stronger NMPC or learning\u2011based comparisons.\n\n## I-Init: IMU-Only Odometry Initialization\n\n### The Breakthrough\nI-Init uses a unified Transformer\u2011based motion network to directly regress gravity direction, velocity, and gyroscope bias from raw IMU streams, serving both initialization and ongoing odometry. It attains a 95% initialization success rate on EuRoC (vs 51% for VINS\u2011Mono) and reduces gravity\u2011direction error to 1.45\u00b0, while odometry stays within 0.07\u202fm ATE of ground\u2011truth\u2011initialized runs.\n\n### The Caveats\nResults are limited to offline dataset experiments with no live\u2011robot or real\u2011time validation.\n\n## HighwayEnv: Autonomous Driving Gymnasium Suite\n\n### The Breakthrough\nHighwayEnv offers 11 Gymnasium\u2011compatible autonomous\u2011driving scenarios\u2014including highway, intersection, merge, roundabout, and parking\u2014with continuous\u2011control and multi\u2011agent variants, plus example agents for DQN, DDPG, value iteration, and MCTS, enabling rapid prototyping.\n\n### The Caveats\nThe library provides no benchmark results or baseline comparisons, leaving its practical value for RL research unverified.\n\n## crforge: Tick-Accurate Clash Royale Simulator\n\n### The Breakthrough\ncrforge implements a deterministic, head\u2011less Clash Royale battle engine that steps at 50\u202fms ticks, reproducing logged battles tick\u2011for\u2011tick while running about 140\u202fk steps per second, and exposes flat\u2011buffered vectors to Python Gymnasium trainers.\n\n### The Caveats\nOnly tick\u2011exact replay fidelity and speed are shown, without RL\u2011agent performance results or comparisons to other simulators.\n\n## Counterfactual Data for Imitation Policies\n\n### The Breakthrough\nThe workflow pairs each recorded demonstration with visual counterfactual frames (lighting changes, distractors) and measures action drift, selecting high\u2011drift examples for targeted fine\u2011tuning; adding ~20 counterfactuals raises cube\u2011transfer task success from 95% to near 96%.\n\n### The Caveats\nRobustness improvement is demonstrated only on recorded demos and simulation, with no hardware\u2011in\u2011the\u2011loop robot test.\n\n## Heuristic Rule Learning for Robot Dog Stairs\n\n### The Breakthrough\nUsing Codex GPT\u201116.3 Astra and Claude Opus 5.6, the system automatically rewrites a Python gait rule after inspecting eight attempts, shortening the robot\u2019s reach by 12\u202fmm and achieving 24/24 successful climbs of a three\u2011step staircase in simulation, versus frequent toe\u2011snags with the original rule.\n\n### The Caveats\nThe demo compares only against an unnamed hand\u2011crafted rule and provides no benchmark against learned or RL controllers.\n\n### Priority\nTANDEM is the most compelling because it demonstrates how large language models can directly improve real\u2011world tactile manipulation without any demonstrations, a rare hardware result that bridges language reasoning and low\u2011level control.\n\n### One action\nExplore integrating an MLLM\u2011guided tactile policy into your own manipulation platform, starting with the provided goal\u2011conditioned coordination code.",
   "themes": [
-    "legged locomotion",
-    "humanoid",
-    "simulation",
-    "reinforcement-learning",
-    "digital twin"
+    "tactile-manipulation",
+    "large-language-models",
+    "failure-recovery",
+    "cooperative-manipulation",
+    "simulation-tools"
   ],
-  "source_count": 9,
+  "source_count": 8,
   "section_urls": [
-    "https://arxiv.org/abs/2612.48841",
-    "https://arxiv.org/abs/2612.49157",
-    "https://arxiv.org/abs/2612.49114",
-    "https://arxiv.org/abs/2612.49119",
-    "https://github.com/ZKHC-Lab/fly2twin",
-    "https://github.com/TarunTomar122/open-pi",
-    "https://github.com/visionpilot-project/VisionPilot",
-    "https://theskill.net/skills/skl_yhy0l53j7b5099e8e7wv/robot-reinforcement-learning",
-    "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"
+    "https://arxiv.org/abs/2612.51071",
+    "https://arxiv.org/abs/2612.51119",
+    "https://arxiv.org/abs/2612.51062",
+    "https://arxiv.org/abs/2612.51123",
+    "https://github.com/Farama-Foundation/HighwayEnv",
+    "https://github.com/voonhous/crforge",
+    "https://rerun.com/blog/counterfactual-learning",
+    "https://noteai.com/s/g8IN7WixIEVbic"
   ],
   "section_titles": [
-    "Asymmetric kinematics enable linear speed scaling in multi-legged robots",
-    "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
-    "QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy RL",
-    "GraphSim: A Library for GNN-based Rigid-Body Physics Prediction",
-    "Fly2Twin: single\u2011drone flight creates a photorealistic 3D digital twin for robotics",
-    "open-pi: open\u2011source rebuild of Physical Intelligence\u2019s PI robot with Qwen\u20113\u20114B",
-    "VisionPilot: Open\u2011source BeamNG.tech autonomous driving simulation with deep\u2011learning perception and MPC",
-    "Robot reinforcement learning design guide: pitfalls, MDP, reward, and library choices",
-    "Performance Prompts: AI\u2011driven software performance engineering era"
+    "TANDEM: MLLM\u2011guided tactile manipulation policy surpasses demos",
+    "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+    "CarryMPC: CBF\u2011based nonlinear MPC for cooperative humanoid payload transport",
+    "I-Init: IMU\u2011Only Initialization for Learning Inertial Odometry",
+    "HighwayEnv: Open-source Gymnasium suite for autonomous driving decision\u2011making",
+    "crforge: Tick\u2011accurate headless Clash Royale simulator for RL training (Java)",
+    "Finding the training data your robot policy is missing (HN post)",
+    "Heuristic learning lets a simulated robot dog master stairs via Python rule revisions"
   ],
-  "generated_at": "2026-12-31T20:43:01.777434+00:00",
+  "generated_at": "2027-01-01T21:01:50.098090+00:00",
   "run_times": {
-    "orchestrator": "2026-12-31T20:43:01.777434+00:00",
-    "hn": "2026-12-31T20:37:10.126602+00:00",
-    "arxiv": "2026-12-31T20:37:48.380076+00:00",
-    "github": "2026-12-31T20:38:43.109392+00:00",
-    "research_desk": "2026-12-31T20:42:31.736339+00:00"
+    "orchestrator": "2027-01-01T21:01:50.098090+00:00",
+    "hn": "2027-01-01T20:55:57.550902+00:00",
+    "arxiv": "2027-01-01T20:56:39.778254+00:00",
+    "github": "2027-01-01T20:57:41.471698+00:00",
+    "research_desk": "2027-01-01T21:00:38.839990+00:00"
   }
 }
